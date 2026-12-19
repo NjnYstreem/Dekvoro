@@ -83,7 +83,7 @@ public class MainActivity extends Activity {
         TextView title=new TextView(this);title.setText(R.string.app_name);title.setTextSize(24);title.setTextColor(Color.WHITE);title.setGravity(Gravity.CENTER);offline.addView(title);
         TextView message=new TextView(this);message.setText("Waiting for your PC\nConnect USB and start the Windows companion.");message.setTextSize(15);message.setTextColor(Color.rgb(160,167,180));message.setGravity(Gravity.CENTER);message.setPadding(0,18,0,18);offline.addView(message);
         Button reconnect=new Button(this);reconnect.setText("Reconnect");reconnect.setOnClickListener(v->openDeck());offline.addView(reconnect);
-        frame.addView(offline,new FrameLayout.LayoutParams(-1,-1));offline.setVisibility(View.GONE);setContentView(frame);setImmersive(true);openDeck();
+        frame.addView(offline,new FrameLayout.LayoutParams(-1,-1));offline.setVisibility(View.GONE);setContentView(frame);setDeckImmersive(true);openDeck();
     }
     private boolean allowed(Uri u){return u!=null&&"http".equals(u.getScheme())&&"127.0.0.1".equals(u.getHost())&&u.getPort()==8767;}
     private void acceptIntent(Intent i){if(i==null)return;String p=i.getStringExtra("deck_token");if(p!=null&&TOKEN.matcher(p).matches()){pairing=p;getPreferences(MODE_PRIVATE).edit().putString("pairing",p).apply();}}
@@ -98,12 +98,12 @@ public class MainActivity extends Activity {
     @Override protected void onNewIntent(Intent i){super.onNewIntent(i);setIntent(i);acceptIntent(i);openDeck();}
     private void openDeck(){failed=false;web.loadUrl(BASE+(pairing.isEmpty()?"":"#token="+pairing));}
     private void showOffline(){failed=true;offline.setVisibility(View.VISIBLE);}
-    private void setImmersive(boolean value){immersive=value;getWindow().getDecorView().setSystemUiVisibility(value?(View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY|View.SYSTEM_UI_FLAG_FULLSCREEN|View.SYSTEM_UI_FLAG_HIDE_NAVIGATION|View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN|View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION|View.SYSTEM_UI_FLAG_LAYOUT_STABLE):0);}
-    @Override public void onWindowFocusChanged(boolean focused){super.onWindowFocusChanged(focused);if(focused)setImmersive(immersive);}
+    private void setDeckImmersive(boolean value){immersive=value;getWindow().getDecorView().setSystemUiVisibility(value?(View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY|View.SYSTEM_UI_FLAG_FULLSCREEN|View.SYSTEM_UI_FLAG_HIDE_NAVIGATION|View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN|View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION|View.SYSTEM_UI_FLAG_LAYOUT_STABLE):0);}
+    @Override public void onWindowFocusChanged(boolean focused){super.onWindowFocusChanged(focused);if(focused)setDeckImmersive(immersive);}
     @Override public void onDestroy(){destroyed=true;if(fileChoice!=null){fileChoice.onReceiveValue(null);fileChoice=null;}handler.removeCallbacksAndMessages(null);web.removeJavascriptInterface("DeckApp");web.destroy();super.onDestroy();}
     private class Bridge {
         @JavascriptInterface public void haptic(){runOnUiThread(()->{Vibrator v=(Vibrator)getSystemService(Context.VIBRATOR_SERVICE);if(v!=null&&v.hasVibrator())v.vibrate(VibrationEffect.createOneShot(12,VibrationEffect.DEFAULT_AMPLITUDE));});}
         @JavascriptInterface public void keepAwake(boolean on){runOnUiThread(()->{if(on)getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);});}
-        @JavascriptInterface public void toggleFullscreen(){runOnUiThread(()->setImmersive(!immersive));}
+        @JavascriptInterface public void toggleFullscreen(){runOnUiThread(()->setDeckImmersive(!immersive));}
     }
 }

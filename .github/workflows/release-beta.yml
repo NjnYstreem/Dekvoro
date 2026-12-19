@@ -1,6 +1,7 @@
 name: Dekvoro v1.2.0 beta release
 # This one-time version-specific publisher runs when introduced or edited on
 # main, or when manually dispatched. It never overwrites an existing release.
+# Rebuild after fixing the Android fullscreen helper name collision.
 on:
   push:
     branches: [main]
