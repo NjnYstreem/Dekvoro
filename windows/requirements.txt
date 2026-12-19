@@ -1,0 +1,8 @@
+psutil>=5.9,<8
+pycaw>=20240210
+comtypes>=1.4
+winrt-Windows.Media.Control[all]; python_version >= "3.11"
+winrt-Windows.Foundation; python_version >= "3.11"
+winrt-Windows.Foundation.Collections; python_version >= "3.11"
+winrt-Windows.Media; python_version >= "3.11"
+winrt-Windows.Storage.Streams; python_version >= "3.11"

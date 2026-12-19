@@ -1,0 +1,803 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#121419"><title>Dekvoro</title><link rel="icon" type="image/png" href="/icon.png">
+<style>
+:root{color-scheme:dark;--bg:#0e1014;--panel:#181b21;--line:#262a32;--text:#f0f1f5;--muted:#868d9c;--accent:#a7baff;--green:#81dbaa;--gpu:#92d9b1;--cpu:#a6baff;--radius:16px;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:var(--bg);color:var(--text);overscroll-behavior:none}button,input{font:inherit}button{color:inherit;cursor:pointer;touch-action:manipulation}button:focus,input:focus{outline:none}button:focus-visible{box-shadow:inset 0 0 0 2px var(--accent)}input:focus-visible{border-color:var(--accent)}button{border:1px solid transparent;background:none}button:active{transform:scale(.96)}svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}.deck{min-height:100svh;display:flex;flex-direction:column;max-width:1280px;margin:auto;padding:16px max(16px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));gap:14px}header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:none}.brand{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:800;letter-spacing:2px;white-space:nowrap}.brand small{color:var(--muted);font-size:10px;letter-spacing:1px;font-weight:500}.logo{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:#262b36;color:var(--accent);font-size:18px;font-weight:900;letter-spacing:-2px}.right-head{display:flex;align-items:center;gap:8px}.connection{display:flex;align-items:center;gap:7px;color:#c2c8d4;font-size:12px;border:1px solid var(--line);border-radius:30px;padding:7px 10px;white-space:nowrap}.dot{height:7px;width:7px;border-radius:50%;background:#e6bb74;box-shadow:0 0 8px #e6bb7440}.icon-button{height:36px;width:36px;border-radius:10px;display:grid;place-items:center;background:var(--panel);border:1px solid var(--line);color:#b5bccb}.icon-button svg{width:19px;height:19px}.viewport{flex:1;min-height:0;overflow:hidden;touch-action:pan-y}.track{display:flex;width:100%;height:100%;transition:transform .33s cubic-bezier(.2,.8,.2,1);will-change:transform}.page{flex:0 0 100%;min-width:0;padding:1px;display:flex;flex-direction:column;gap:12px}.page-head{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:26px}.page-head h1{font-size:20px;font-weight:650;letter-spacing:-.65px;margin:0}.sub{font-size:12px;color:var(--muted)}.overview{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 62px;gap:10px;flex:1}.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;min-width:0}.stat-group{display:flex;flex-direction:column;gap:12px}.stat{min-width:0;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:4px}.stat+.stat{border-top:1px solid var(--line);padding-top:10px}.stat-label{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);font-weight:550}.stat-label span:first-child{color:#c5cbd5}.stat-label svg{width:15px;height:15px;vertical-align:middle;margin-right:6px}.stat-val{display:flex;align-items:baseline;gap:9px}.big{font-size:clamp(26px,3.5vw,43px);font-weight:550;letter-spacing:-1.5px;font-variant-numeric:tabular-nums;line-height:1}.spark{display:block;width:100%;height:42px;overflow:visible}.cpu{color:var(--cpu)}.gpu{color:var(--gpu)}.stat-val small{color:var(--muted);font-size:11px}.middle{display:flex;flex-direction:column;gap:10px}.memory{padding:12px 14px}.ram-title{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}.ram-title strong{font-size:12px;color:#c8c6f6;font-weight:500}.ram-value{margin:7px 0;font-size:20px;letter-spacing:-.6px;font-weight:600}.ram-value small{font-size:13px;font-weight:400;color:var(--muted)}.bar{height:5px;background:#30343e;border-radius:5px;overflow:hidden}.bar span{display:block;height:100%;background:#b2a2ee;border-radius:5px;transition:width .3s}.launch-head{display:flex;justify-content:space-between;align-items:center;color:#c1c7d4;font-size:12px;padding:1px 2px}.launch-head button{font-size:12px;color:var(--muted);padding:0}.apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;flex:1}.tile{background:var(--panel);border:1px solid var(--line);border-radius:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:9px 6px;min-height:56px;min-width:0;transition:background .15s,transform .15s,border-color .15s}.tile:hover{background:#222630;border-color:#363e4d}.tile span{font-size:12px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;max-width:100%;color:#d5d9e3}.tile svg{width:25px;height:25px}.discord{display:flex;flex-direction:column;justify-content:space-around;align-items:center;padding:7px 5px;gap:5px}.discord-logo{color:#929bff;display:grid;place-items:center;width:36px;height:35px}.dc-btn{display:grid;place-items:center;width:43px;height:42px;border-radius:10px;color:#ccd1dc;transition:background .15s}.dc-btn svg{width:20px;height:20px}.dc-btn:hover,.dc-btn.on{background:#313546;color:var(--accent)}.dc-btn.danger{color:#fb8d91}.divider{width:30px;height:1px;background:var(--line)}.bottom{display:flex;align-items:center;justify-content:center;gap:14px;min-height:34px;flex:none}.nav-btn{display:flex;align-items:center;gap:6px;padding:6px 11px;color:#848b9b;border-radius:9px;font-size:12px;white-space:nowrap}.nav-btn svg{width:16px;height:16px}.nav-btn.active{color:var(--text);background:#242832}.dots{display:flex;gap:5px;position:absolute;left:50%;transform:translateX(-50%)}.dots button{background:#464b56;width:5px;height:5px;padding:0;border-radius:8px;transition:width .3s}.dots .active{background:var(--accent);width:16px}.footer{display:flex;align-items:center;justify-content:space-between;position:relative;min-height:28px}.footer .sub{font-size:11px}.media-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1}.player{display:flex;flex-direction:column;justify-content:center;gap:16px}.now{display:flex;align-items:center;gap:14px}.album{width:72px;aspect-ratio:1;border-radius:10px;background:radial-gradient(ellipse at 30% 80%,#6685b2,transparent 55%),radial-gradient(ellipse at 75% 20%,#a78ce3,transparent 60%),linear-gradient(135deg,#121b2f,#27233e);display:grid;place-items:center;color:#fff9}.album svg{height:28px;width:28px}.now strong{font-size:17px}.now p{margin:3px 0 0;font-size:12px;color:var(--muted)}.range{appearance:none;-webkit-appearance:none;width:100%;height:6px;background:#363b46;border-radius:10px;margin:0;accent-color:var(--accent);cursor:pointer}.range::-webkit-slider-thumb{-webkit-appearance:none;height:13px;width:13px;background:var(--accent);border-radius:50%}.range::-moz-range-thumb{height:13px;width:13px;background:var(--accent);border:0;border-radius:50%}.times{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:7px}.play-controls{display:flex;justify-content:center;align-items:center;gap:18px}.play-controls button{display:grid;place-items:center;background:transparent;border-radius:50%;width:40px;height:40px}.play-controls .play{background:#e9edf6;color:#151821;width:53px;height:53px}.mixer{display:flex;flex-direction:column;gap:14px;justify-content:center}.section-label{font-size:14px;font-weight:600;margin:0 0 2px}.mix-row{display:flex;align-items:center;gap:12px}.mix-row label{font-size:12px;color:#c3c9d5;width:58px;flex-shrink:0}.mix-row output{font-size:12px;color:var(--muted);width:33px;text-align:right}.mix-row svg{width:16px;height:16px;color:var(--muted)}.custom-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;flex:1}.custom-tile{min-height:88px;position:relative}.custom-tile svg{color:var(--accent);height:27px;width:27px}.custom-tile span{font-size:13px}.custom-tile.editing{border-style:dashed;border-color:#67718e}.custom-tile .edit-mark{position:absolute;top:7px;right:8px;color:var(--muted);font-size:11px}.edit-btn{display:flex;align-items:center;gap:6px;font-size:12px;background:var(--panel);border:1px solid var(--line);padding:7px 10px;border-radius:8px}.edit-btn svg{width:15px;height:15px}.toast{position:fixed;z-index:20;bottom:55px;left:50%;transform:translate(-50%,10px);opacity:0;transition:.2s;background:#282d37;border:1px solid #3b414e;padding:11px 16px;border-radius:12px;font-size:13px;max-width:90%;white-space:nowrap;pointer-events:none}.toast.show{transform:translate(-50%,0);opacity:1}.overlay{display:none;position:fixed;z-index:30;inset:0;background:#0009;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(5px)}.overlay.open{display:flex}.modal{max-height:90svh;overflow:auto;width:min(100%,440px);background:#1a1d24;border:1px solid #3b414d;border-radius:19px;padding:19px;box-shadow:0 24px 80px #0009}.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}.modal-head h2{margin:0;font-size:18px}.modal-head button{color:var(--muted);font-size:20px}.setting{display:flex;justify-content:space-between;align-items:center;gap:15px;border-bottom:1px solid var(--line);padding:13px 0}.setting b{font-size:13px;font-weight:550}.setting p{margin:4px 0 0;color:var(--muted);font-size:12px;line-height:1.4}.switch{width:41px;height:23px;border-radius:20px;background:#393e49;padding:3px;flex:none}.switch.on{background:var(--accent)}.switch:after{content:"";display:block;width:15px;height:15px;background:#f5f6fa;border-radius:50%;transition:transform .2s}.switch.on:after{transform:translateX(17px);background:#252939}.palette{display:flex;gap:8px}.swatch{width:22px;height:22px;border-radius:50%;border:2px solid transparent}.swatch.selected{border-color:white}.modal input[type=text]{display:block;width:100%;padding:10px 12px;border:1px solid #3c4250;border-radius:9px;background:#101218;color:white;margin:6px 0 13px;font-size:14px}.modal fieldset{border:0;padding:0;margin:0}.modal label{font-size:12px;color:var(--muted)}.primary,.secondary{padding:10px 13px;border-radius:9px;font-size:13px}.primary{background:var(--accent);color:#131623;font-weight:650}.secondary{background:#303541;color:#e2e5ee}.modal-buttons{display:flex;justify-content:flex-end;gap:8px;margin-top:13px}.notice{font-size:12px;color:#a0a7b6;line-height:1.5;margin:13px 0 0}.hidden{display:none!important}
+@media(min-width:700px) and (min-height:500px){.deck{padding:24px 28px 16px;gap:18px}.overview{grid-template-columns:minmax(0,1.24fr) minmax(0,1fr) 72px;gap:14px}.page{gap:16px}.panel{padding:21px}.spark{height:75px}.memory{padding:16px}.tile{min-height:90px}.custom-tile{min-height:130px}.big{font-size:49px}.stat-label,.sub{font-size:14px}.tile span,.mix-row label{font-size:14px}.page-head h1{font-size:25px}.stat+.stat{padding-top:17px}.discord{padding:12px 4px}.media-grid{gap:16px}.player,.mixer{gap:25px}}
+@media (orientation:landscape) and (max-height:480px), (orientation:portrait) and (max-width:480px){.deck{min-height:100svh;gap:8px;padding:9px 13px 7px}.page{gap:7px}.page-head h1{font-size:17px}.overview{gap:8px}.panel{padding:11px}.spark{height:29px}.stat-group{gap:6px}.stat+.stat{padding-top:6px}.big{font-size:30px}.memory{padding:8px 11px}.ram-value{margin:4px 0;font-size:17px}.tile{min-height:42px;padding:5px 4px;gap:3px}.tile svg{height:21px;width:21px}.tile span{font-size:11px}.middle{gap:6px}.apps{gap:6px}.discord{padding:3px;gap:2px}.dc-btn{height:32px;width:37px}.dc-btn svg{height:18px;width:18px}.discord-logo{height:28px}.footer{min-height:21px}.bottom{min-height:26px;gap:7px}.nav-btn{font-size:11px;padding:4px 8px}.page .sub{font-size:11px}.icon-button{width:31px;height:31px}.connection{padding:5px 8px}.logo{width:27px;height:27px}.custom-tile{min-height:73px}.player,.mixer{gap:12px}.album{width:54px}.play-controls .play{width:41px;height:41px}.play-controls button{height:32px;width:32px}.custom-grid{gap:7px}}
+
+/* Fill the dashboard without leaving a large unused area. */
+.viewport{display:flex;min-height:0}.track{height:auto;min-height:100%;align-items:stretch;flex-shrink:0}.page{flex-shrink:0}.logo{display:flex;align-items:center;justify-content:center}
+@media(min-width:700px) and (min-height:500px){.deck{height:100svh;min-height:620px}.spark{height:clamp(75px,13vh,130px)}.stat-group{gap:20px}.stat+.stat{padding-top:20px}.tile{min-height:90px}.stat-label{font-size:15px}.big{font-size:clamp(47px,6vw,68px)}}
+@media (orientation:landscape) and (max-height:480px), (orientation:portrait) and (max-width:480px){.deck{min-height:100svh;height:auto}.viewport{min-height:245px}}
+.custom-tile.wide{grid-column:span 2}.deck{background:var(--wallpaper,transparent)}.tile[draggable=true]{cursor:grab}.tile.dragging{opacity:.4}.tile.drop-target{border-color:var(--accent)}
+.connection.connected .dot{background:var(--green);box-shadow:0 0 8px #81dbaa55}.connection.offline .dot{background:#ee8d91}.tile:disabled,.dc-btn:disabled{opacity:.42;cursor:not-allowed}.mixer{overflow:auto}.mix-row{margin-bottom:10px}.no-data{opacity:.65}.mixer .muted{color:#ff9d9d}.mixer .mute-button{padding:4px;border:1px solid var(--line);border-radius:7px;display:grid;place-items:center}.mixer .mute-button svg{height:15px;width:15px}.mixer .range{min-width:24px}.loading-note{font-size:12px;color:var(--muted)}.modal button:disabled{opacity:.4;cursor:not-allowed}
+/* Always landscape: native Android uses sensorLandscape. Browsers that remain portrait
+   use a rotated landscape canvas without changing the phone's system rotation. */
+@media (orientation:portrait) {
+  html{height:100%;overflow:hidden}
+  body{position:fixed;left:100vw;top:0;width:100vh;height:100vw;transform:rotate(90deg);transform-origin:top left;overflow:hidden}
+  @supports(height:100dvw){body{left:100dvw;width:100dvh;height:100dvw}}
+  .deck{height:100%;min-height:0;max-height:100%;width:100%;margin:0 auto;padding:9px 12px 7px;gap:8px}
+  .viewport{min-height:0;overflow:hidden}.track{height:100%;min-height:0}.page{overflow-y:auto;min-height:0}
+  .modal{max-height:90vw;max-height:90dvw}
+}
+@media (orientation:landscape) and (max-height:480px), (orientation:portrait) and (max-width:480px){
+ .deck{height:100%;height:100dvh;min-height:0;max-height:100%;overflow:hidden}
+ .viewport{min-height:0;overflow:hidden}.track{height:100%;min-height:0}.page{overflow-y:auto;min-height:0}.overview{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 51px}.discord{min-height:0}
+ .modal{padding:12px}.footer .sub{font-size:10px}.bottom{min-height:24px}.page-head{min-height:20px}
+}
+@media (orientation:portrait) and (max-width:480px){.deck{height:100%;min-height:0;max-height:100%}.modal{max-height:90dvw}}
+.discord-logo{border-radius:9px;cursor:pointer}.discord-logo:hover{background:#35394a}.dc-binding{display:flex;flex-direction:column;gap:4px;margin-bottom:13px}.dc-binding input{margin:4px 0 0!important}.dc-binding .notice{margin:0;font-size:11px}.dc-binding button{align-self:flex-end;padding:7px 10px}.dc-binding-row{display:flex;align-items:center;gap:7px}.dc-binding-row input{flex:1;min-width:0}.dc-binding-row button{flex:none}.mix-row input{touch-action:none}.range{touch-action:none}.no-wrap{white-space:nowrap}
+
+/* Deck-native controls: never open a browser/OS select menu. Touch uses the
+   existing press animation; a subtle inset ring remains for keyboard users. */
+button{-webkit-appearance:none;appearance:none;-webkit-user-select:none;user-select:none}
+input[type=text]{-webkit-appearance:none;appearance:none;caret-color:var(--accent)}
+.modal input[type=text]::placeholder{color:#777e8e}
+.modal input[type=text]:focus{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 13%,transparent)}
+.modal input[type=text]::selection{background:#535e80;color:#fff}
+.range:focus-visible{box-shadow:0 0 0 2px var(--accent)}
+.modal::-webkit-scrollbar,.picker-options::-webkit-scrollbar{width:5px}
+.modal::-webkit-scrollbar-thumb,.picker-options::-webkit-scrollbar-thumb{background:#484e5d;border-radius:9px}
+.picker{min-width:0;margin:6px 0 13px}
+.picker-trigger{display:flex;align-items:center;justify-content:space-between;gap:9px;width:100%;min-height:42px;padding:10px 12px;border-radius:10px;border:1px solid #3c4250;background:#101218;text-align:left;color:#e4e7ef;font-size:13px}
+.picker-trigger[aria-expanded=true]{border-color:var(--accent);background:#1a1e29}
+.picker-trigger .choice-text{flex:1;min-width:0;overflow-wrap:anywhere}
+.picker-trigger .chevron{width:11px;height:11px;border:solid #9098aa;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 3px 5px 1px;transition:transform .15s}
+.picker-trigger[aria-expanded=true] .chevron{transform:rotate(225deg);margin-top:5px;margin-bottom:0}
+.picker-options{margin-top:5px;padding:5px;border:1px solid #353b49;background:#12151b;border-radius:11px;display:grid;gap:3px;max-height:165px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#484e5d transparent}
+.picker-options[hidden]{display:none}
+.choice{display:flex;align-items:center;gap:9px;text-align:left;width:100%;padding:9px 10px;min-height:39px;border:1px solid transparent;border-radius:8px;color:#c6ccd8;font-size:13px;min-width:0}
+.choice:hover{background:#252b35}
+.choice[aria-pressed=true]{background:#283043;border-color:#424e69;color:#f1f3fa}
+.choice svg,.picker-trigger svg{width:18px;height:18px;color:var(--accent)}
+.choice-text{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1;overflow-wrap:anywhere}
+.choice-text small{font-size:10px;line-height:1.3;color:#969eae}
+.choice .check{font-size:14px;color:var(--accent);visibility:hidden;flex:none}
+.choice[aria-pressed=true] .check{visibility:visible}
+.picker-empty{padding:10px;color:var(--muted);font-size:12px}
+.picker-icons .picker-options{grid-template-columns:1fr 1fr}
+.picker-segments .picker-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:0;background:none;border:0;overflow:visible;max-height:none;gap:7px;margin:0}
+.picker-segments .choice{border:1px solid var(--line);background:#14171d;flex-direction:column;align-items:flex-start;gap:5px;min-height:60px;padding:10px}
+.picker-segments .choice[aria-pressed=true]{background:#293246;border-color:var(--accent)}
+.picker-segments .choice .check{display:none}
+.setting .picker{flex:0 1 56%;width:56%;max-width:220px;margin:0}
+.setting:has(.picker){align-items:flex-start}
+.setting .picker-trigger{min-height:37px;padding:8px 10px;font-size:12px}
+.modal.editor-modal{width:min(100%,660px)}
+.editor-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:17px;align-items:start}
+.editor-col{min-width:0}
+.editor-col>label,.editor-col>div>label{display:block;color:#a2aabd;font-size:12px;font-weight:550}
+.editor-grid .notice{margin:6px 0 0;font-size:11px}
+.editor-app-row{display:flex;gap:7px;align-items:flex-start}
+.editor-app-row .picker{flex:1;margin:0}
+.editor-app-row>.secondary{white-space:nowrap;min-height:42px}
+.editor-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.editor-footer .modal-buttons{margin:0;flex-wrap:wrap}
+.editor-footer .primary{min-width:78px}
+@media (orientation:landscape) and (max-width:540px),(orientation:portrait) and (max-height:540px){.editor-grid{grid-template-columns:1fr;gap:7px}}
+@media(prefers-reduced-motion:reduce){button,.picker-trigger .chevron{transition:none}button:active{transform:none}}
+
+
+.profile-button{border:1px solid #3b4456;border-radius:10px;background:#202733;color:var(--text);padding:7px 11px;font-size:12px;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.profile-button:after{content:"▾";color:var(--muted);margin-left:6px}
+.page-tools{display:flex;align-items:center;gap:8px;min-width:0}.page-tools .sub{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#widgetPanel{min-height:0;overflow-y:auto}
+#widgetPanel.customized{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(68px,auto);gap:7px;align-content:start;padding:8px}
+#widgetPanel.customized>[data-widget]{border:1px solid var(--line);background:#14171d;border-radius:10px;padding:9px;min-width:0;overflow:hidden}
+#widgetPanel.customized .widget-wide{grid-column:span 2}
+#widgetPanel.customized .stat+.stat{border-top:1px solid var(--line);padding:9px}
+#widgetPanel.customized .big{font-size:clamp(23px,3vw,34px)}
+#widgetPanel.customized .spark{height:24px}
+.extra-widget{display:flex;flex-direction:column;gap:5px}.extra-widget>span{color:#a9b2c1;font-size:11px}.extra-widget strong{font-size:clamp(17px,2.5vw,27px);font-weight:600;line-height:1.1;overflow-wrap:anywhere}.extra-widget small{font-size:10px;line-height:1.3;color:var(--muted)}
+#widgetParking[hidden]{display:none}.custom-grid{min-height:0;overflow-y:auto;grid-auto-rows:minmax(70px,1fr)}.apps{min-height:0;overflow-y:auto;grid-auto-rows:minmax(43px,1fr)}.tile.wide{grid-column:span 2}.tile-art{display:grid;place-items:center;width:26px;height:26px}.tile-art img{width:100%;height:100%;object-fit:contain}.tile-art svg{width:100%;height:100%}
+.macro-status{font-size:11px;color:#d7dbff;background:#282e40;border:1px solid #414c69;border-radius:7px;padding:4px 7px;max-width:135px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tileType .picker-options{grid-template-columns:repeat(3,minmax(0,1fr))}
+.deck-mini-row{display:flex;align-items:center;gap:7px;padding:8px 0;border-bottom:1px solid var(--line)}.deck-mini-row .row-name{flex:1;min-width:0;font-size:13px}.deck-mini-row button{font-size:11px;padding:7px 8px}.deck-mini-row .selected{border-color:var(--accent);color:var(--accent)}
+.deck-form-row{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.deck-form-row .secondary{flex:none}.deck-form-row input{flex:1;min-width:80px}
+.macro-step{background:#13161c;border:1px solid var(--line);padding:8px;border-radius:10px;margin:6px 0}.macro-step .step-tools{display:flex;gap:4px;align-items:center;justify-content:space-between}.step-tools>span{font-size:11px;color:var(--muted);flex:1}.step-tools button{padding:5px 7px;font-size:11px}
+.macro-step .picker{margin:5px 0}.macro-step .notice{margin-top:3px}.macro-step input[type=text]{margin:5px 0}
+.custom-preview{width:36px;height:36px;object-fit:contain;vertical-align:middle;border:1px solid var(--line);border-radius:9px;padding:3px}
+.ambient{position:fixed;inset:0;z-index:50;background:radial-gradient(ellipse at 50% 10%,#242b41,#101219 65%);display:flex;flex-direction:column;justify-content:center;align-items:center;color:var(--text);gap:16px;text-align:center;overflow:hidden}
+.ambient[hidden]{display:none}.ambient-main{display:flex;flex-direction:column;align-items:center;max-width:86%;gap:6px}.ambient-main>span{font-size:13px;color:var(--muted)}#ambientClock{font-size:clamp(50px,15vmin,100px);font-weight:550;letter-spacing:-3px;line-height:1.05;font-variant-numeric:tabular-nums;color:var(--accent)}#ambientTrack{font-size:18px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#ambientArtist{font-size:12px;color:var(--muted)}
+.ambient-stats{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}.ambient-stats span{border:1px solid #343a49;border-radius:10px;padding:9px 14px;font-size:12px;color:#c6ccda}.ambient-hint{font-size:11px;color:var(--muted)}
+@media(orientation:landscape) and (max-height:480px),(orientation:portrait) and (max-width:480px){.profile-button{font-size:11px;padding:5px 8px;max-width:94px}.tile-art{width:21px;height:21px}.page-tools .edit-btn{padding:4px 6px}.ambient{gap:10px}.ambient-main{gap:4px}.ambient-stats span{padding:6px 10px}}
+
+.dc-check-result{white-space:pre-line;line-height:1.5}
+
+/* Overview is a single fixed landscape screen. Cards compress before overflowing. */
+@media (orientation:landscape){.deck{height:100dvh;min-height:0;max-height:100dvh;overflow:hidden}}
+.track{height:100%;min-height:0}
+.page:first-child{overflow:hidden;min-height:0}
+.page:first-child>.page-head{flex:none}
+.overview{min-height:0;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) clamp(62px,9vw,80px)}
+#widgetPanel{overflow:hidden;min-height:0}
+#widgetPanel.customized{grid-template-columns:repeat(var(--widget-cols,2),minmax(0,1fr));grid-template-rows:repeat(var(--widget-rows,2),minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:5px;align-content:stretch;padding:6px}
+#widgetPanel.customized>.widget-wide{grid-column:1/-1}
+#widgetPanel.customized>.fit-small{grid-column:span 1}
+#widgetPanel.customized>[data-widget]{padding:6px;min-height:0;justify-content:center;gap:3px}
+#widgetPanel.customized .stat+.stat{padding:6px}
+#widgetPanel.customized .stat-label span:first-child{white-space:nowrap}
+#widgetPanel.customized .stat-val{gap:4px}
+#widgetPanel.customized .stat-label svg{width:12px;height:12px;margin-right:3px}
+#widgetPanel.customized .big{font-size:clamp(21px,3vw,34px)}
+#widgetPanel.customized .spark{height:clamp(12px,3vh,25px);flex-shrink:1;min-height:0}
+#widgetPanel.customized .extra-widget strong{font-size:clamp(15px,2.3vw,26px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#widgetPanel.customized .extra-widget small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#widgetPanel.compact .stat-label,#widgetPanel.compact .ram-title,#widgetPanel.compact .ram-title strong,#widgetPanel.compact .extra-widget>span{font-size:10px}
+#widgetPanel.compact .stat-val small{display:none}
+#widgetPanel.compact .big,#widgetPanel.compact .ram-value{font-size:19px;line-height:1}
+#widgetPanel.compact .ram-value{margin:2px 0;white-space:nowrap}
+#widgetPanel.compact .ram-value small{font-size:10px}
+#widgetPanel.compact .extra-widget strong{font-size:16px}
+#widgetPanel.compact .extra-widget small{font-size:9px}
+#widgetPanel.dense>[data-widget],#widgetPanel.customized.dense .stat+.stat{padding:4px;gap:2px}
+#widgetPanel.dense .spark,#widgetPanel.dense .extra-widget small,#widgetPanel.dense .stat-label svg{display:none}
+#widgetPanel.dense .big,#widgetPanel.dense .ram-value,#widgetPanel.dense .extra-widget strong{font-size:15px}
+#widgetPanel.dense .bar{height:3px}
+#widgetPanel.dense .stat-label,#widgetPanel.dense .ram-title,#widgetPanel.dense .extra-widget>span{font-size:9px}
+#widgetPanel.dense .stat-label{gap:2px}
+#widgetPanel:not(.customized) .stat{min-height:0}
+#widgetPanel:not(.customized) .spark{flex:0 1 auto;min-height:8px}
+#launcherPanel{min-height:0;overflow:hidden}
+#apps{overflow:hidden;grid-template-rows:repeat(var(--app-rows,2),minmax(0,1fr));grid-auto-rows:minmax(0,1fr)}
+#apps .tile{min-height:0;gap:3px;padding:3px 4px}
+#apps .tile-art{width:clamp(19px,3vw,27px);height:clamp(19px,3vw,27px)}
+.app-nav{display:flex;align-items:center;gap:5px}.app-nav button{padding:1px 4px;font-size:13px;line-height:1.2;color:var(--accent);border-radius:4px}.app-nav button:disabled{opacity:.35}.app-nav span{font-size:10px;color:var(--muted)}
+.overview .discord{padding:5px;gap:3px;min-width:0;min-height:0;overflow:hidden;justify-content:space-between}
+.overview .discord-logo{width:100%;height:auto;min-height:24px;flex:.85}
+.overview .dc-btn{width:100%;height:auto;min-height:0;flex:1;border-radius:9px;padding:2px}
+.overview .dc-btn svg{width:clamp(22px,3vw,28px);height:clamp(22px,3vw,28px)}
+.overview .discord-logo svg{width:25px;height:25px}
+.overview .dc-btn[data-state="on"]{background:#50282f;color:#ff9ca2;border-color:#7c3f48}
+@media (orientation:landscape) and (max-height:320px),(orientation:portrait) and (max-width:320px){
+ .overview{gap:5px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 59px}
+ .overview .discord{gap:2px;padding:3px}
+ .overview .dc-btn svg,.overview .discord-logo svg{width:21px;height:21px}
+ #launcherPanel{gap:4px}#launcherPanel .memory{padding:5px 7px}
+ #apps .tile-art{width:17px;height:17px}#apps .tile span{font-size:10px}
+}
+
+.custom-app-location{margin-top:10px;padding-top:9px;border-top:1px solid var(--line)}
+.custom-app-location>.notice{margin:6px 0 0;font-size:11px;overflow-wrap:anywhere}
+.custom-app-location .deck-form-row{margin-top:5px}
+.brand{gap:8px;letter-spacing:1.7px;font-weight:750}.brand .logo{display:block;object-fit:contain;background:none;flex:none;width:32px;height:32px;border-radius:8px}
+@media (orientation:landscape) and (max-height:480px),(orientation:portrait) and (max-width:480px){.brand .logo{width:28px;height:28px}.brand{font-size:13px;letter-spacing:1.4px}}
+</style></head>
+<body>
+<!-- Original inline line icons for a compact, offline-friendly UI -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="home" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="cpu" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></symbol>
+<symbol id="gpu" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="3"/><circle cx="16" cy="12" r="3"/><path d="M6 19v2m5-2v2m7-2v2"/></symbol>
+<symbol id="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m10 2-1 3-3 1-3-1-2 4 3 2v2l-3 2 2 4 3-1 3 1 1 3h4l1-3 3-1 3 1 2-4-3-2v-2l3-2-2-4-3 1-3-1-1-3z"/></symbol>
+<symbol id="usb" viewBox="0 0 24 24"><path d="M12 19V3m-3 3 3-3 3 3M12 14l-6-5V6m6 11 6-5V8"/><circle cx="12" cy="21" r="2"/><rect x="4" y="3" width="4" height="4" rx="1"/><circle cx="18" cy="6" r="2"/></symbol>
+<symbol id="blender" viewBox="0 0 24 24"><path d="M5 10h11M3 5l10 6M5 19l8-6" stroke-width="2.4"/><ellipse cx="15" cy="13" rx="7" ry="5" stroke-width="2.5"/><ellipse cx="15" cy="13" rx="2.5" ry="2" fill="currentColor" stroke="none"/></symbol>
+<symbol id="code" viewBox="0 0 24 24"><path d="m8 6-5 6 5 6m8-12 5 6-5 6m-3-15-2 18"/></symbol>
+<symbol id="steam" viewBox="0 0 24 24"><circle cx="17" cy="7" r="4"/><circle cx="17" cy="7" r="1.5"/><circle cx="7" cy="16" r="3"/><path d="m10 17 9-6M7 13l6-8M4 15 1 13m5 6 5 2"/></symbol>
+<symbol id="browser" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 4 5 14 0 18-5-4-5-14 0-18"/></symbol>
+<symbol id="discord" viewBox="0 0 24 24"><path d="M8 6c-3 0-5 1-6 3l-1 9 5 3 2-3m8-12c3 0 5 1 6 3l1 9-5 3-2-3M7 7c3-2 7-2 10 0M6 16c4 3 8 3 12 0"/><circle cx="8.5" cy="13" r="1" fill="currentColor"/><circle cx="15.5" cy="13" r="1" fill="currentColor"/></symbol>
+<symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/></symbol>
+<symbol id="mic-off" viewBox="0 0 24 24"><path d="M9 9v3a3 3 0 0 0 5.1 2.1M9 5V4a3 3 0 0 1 6 0v5M5 10v2a7 7 0 0 0 11.7 5.2M19 10v2c0 .7-.1 1.4-.3 2M12 19v3m-4 0h8M3 3l18 18"/></symbol>
+<symbol id="headphones-off" viewBox="0 0 24 24"><path d="M3 14v-3c0-1.4.3-2.7.9-3.9M8 3.9A9 9 0 0 1 21 11v3M3 3l18 18"/><rect x="3" y="13" width="5" height="8" rx="2"/><path d="M16 15v-1a1 1 0 0 1 .9-1M16 19v1a1 1 0 0 0 1 1h1"/></symbol>
+<symbol id="headphones" viewBox="0 0 24 24"><path d="M3 14v-3a9 9 0 0 1 18 0v3"/><rect x="3" y="13" width="5" height="8" rx="2"/><rect x="16" y="13" width="5" height="8" rx="2"/></symbol>
+<symbol id="share" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4m0-8V7m-3 3 3-3 3 3"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><path d="M2 16c-1-3 4-7 10-7s11 4 10 7l-2 2-5-2v-3H9v3l-5 2z"/></symbol>
+<symbol id="music" viewBox="0 0 24 24"><path d="M9 18V5l12-3v13M9 7l12-3"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="15" rx="3" ry="2.5"/></symbol>
+<symbol id="sliders" viewBox="0 0 24 24"><path d="M5 3v5m0 4v9m7-18v10m0 4v4m7-18v3m0 4v11"/><circle cx="5" cy="10" r="2"/><circle cx="12" cy="15" r="2"/><circle cx="19" cy="8" r="2"/></symbol>
+<symbol id="volume" viewBox="0 0 24 24"><path d="m3 9 4 0 5-4v14l-5-4H3zm13-1c2 2 2 6 0 8m3-11c4 4 4 10 0 14"/></symbol>
+<symbol id="prev" viewBox="0 0 24 24"><path d="M5 5v14m14-14L7 12l12 7z"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="M19 5v14M5 5l12 7-12 7z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14" stroke-width="3"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="m8 5 12 7-12 7z" fill="currentColor"/></symbol>
+<symbol id="camera" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="15" rx="2"/><path d="m8 6 2-3h4l2 3"/><circle cx="12" cy="13" r="4"/></symbol>
+<symbol id="record" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4" fill="currentColor"/></symbol>
+<symbol id="terminal" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m6 8 4 4-4 4m7 0h5"/></symbol>
+<symbol id="folder" viewBox="0 0 24 24"><path d="M3 5h7l2 3h9v12H3z"/></symbol>
+<symbol id="keyboard" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h1m3 0h1m3 0h1m3 0h1M6 12h1m3 0h1m3 0h1m3 0h1M7 16h10"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="edit" viewBox="0 0 24 24"><path d="m4 16 13-13 4 4L8 20H4zm10-10 4 4"/></symbol>
+<symbol id="maximize" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+</svg>
+<div class="deck">
+<header><div class="brand"><img class="logo" src="/icon.png" alt=""><span>DEKVORO</span></div><div class="right-head"><button class="profile-button" id="profileButton" title="Profiles">Default</button><button id="connection" class="connection" title="Connection settings"><i class="dot"></i><span>USB · Connecting</span></button><button class="icon-button" id="fullscreen" aria-label="Fullscreen"><svg><use href="#maximize"/></svg></button><button class="icon-button" id="settings" aria-label="Settings"><svg><use href="#gear"/></svg></button></div></header>
+<main class="viewport" id="viewport"><div class="track" id="track">
+<section class="page"><div class="page-head"><h1>Overview</h1><div class="page-tools"><span class="sub" id="computerName">Waiting for PC</span><button id="layoutButton" class="edit-btn"><svg><use href="#sliders"/></svg>Layout</button></div></div>
+<div class="overview">
+<div class="panel stat-group" id="widgetPanel">
+<div class="stat" data-widget="cpu"><div class="stat-label"><span><svg><use href="#cpu"/></svg>CPU</span><span id="cpuTemp">—</span></div><div class="stat-val cpu"><span class="big" id="cpuVal">—</span><small>Utilization</small></div><svg class="spark" viewBox="0 0 200 45" preserveAspectRatio="none"><defs><linearGradient id="cpuGradient" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#a6baff" stop-opacity=".24"/><stop offset="1" stop-color="#a6baff" stop-opacity="0"/></linearGradient></defs><path id="cpuFill" fill="url(#cpuGradient)" stroke="none"/><path id="cpuLine" stroke="#a6baff" stroke-width="1.8" vector-effect="non-scaling-stroke"/></svg></div>
+<div class="stat" data-widget="gpu"><div class="stat-label"><span><svg><use href="#gpu"/></svg>GPU</span><span id="gpuTemp">—</span></div><div class="stat-val gpu"><span class="big" id="gpuVal">—</span><small>Utilization</small></div><svg class="spark" viewBox="0 0 200 45" preserveAspectRatio="none"><defs><linearGradient id="gpuGradient" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#92d9b1" stop-opacity=".22"/><stop offset="1" stop-color="#92d9b1" stop-opacity="0"/></linearGradient></defs><path id="gpuFill" fill="url(#gpuGradient)" stroke="none"/><path id="gpuLine" stroke="#92d9b1" stroke-width="1.8" vector-effect="non-scaling-stroke"/></svg></div>
+</div>
+<div class="middle" id="launcherPanel"><div class="panel memory" data-widget="ram"><div class="ram-title"><span>Memory</span><strong id="ramPct">—</strong></div><div class="ram-value"><span id="ramVal">—</span> <small id="ramTotal">/ — GB</small></div><div class="bar"><span id="ramBar" style="width:—"></span></div></div>
+<div class="launch-head"><span>App launcher</span><div id="appNav" class="app-nav hidden"><button id="appPrev" aria-label="Previous apps">‹</button><span id="appPage"></span><button id="appNext" aria-label="Next apps">›</button></div><button id="editApps">Edit</button></div><div class="apps" id="apps"></div></div>
+<div class="panel discord"><button class="discord-logo" id="discordSettings" aria-label="Edit Discord keybinds" title="Edit Discord keybinds"><svg><use href="#discord"/></svg></button><div class="divider"></div><button class="dc-btn" aria-label="Mute microphone" data-discord="Microphone" title="Mute microphone"><svg><use href="#mic"/></svg></button><button class="dc-btn" aria-label="Deafen" data-discord="Deafen" title="Deafen"><svg><use href="#headphones"/></svg></button><button class="dc-btn" aria-label="Screen sharing" data-discord="Screen sharing" title="Screen sharing"><svg><use href="#share"/></svg></button><button class="dc-btn danger" aria-label="Disconnect Discord" data-discord="Disconnect" title="Disconnect Discord"><svg><use href="#phone"/></svg></button></div></div></section>
+<section class="page"><div class="page-head"><h1>Media & audio</h1><button class="edit-btn" id="mediaSettings" aria-label="Media control settings"><svg><use href="#gear"/></svg><span>Media control</span></button></div><div class="media-grid"><div class="panel player"><div class="now"><div class="album"><svg><use href="#music"/></svg></div><div><strong id="trackName">Nothing playing</strong><p id="artist">Connect to your PC</p></div></div><div><input id="progress" class="range" type="range" min="0" max="1" value="0" aria-label="Playback position"><div class="times"><span id="elapsed">0:00</span><span id="duration">0:00</span></div></div><div class="play-controls"><button id="mediaPrev" aria-label="Previous track"><svg><use href="#prev"/></svg></button><button id="mediaPlay" class="play" aria-label="Play / pause"><svg><use href="#play"/></svg></button><button id="mediaNext" aria-label="Next track"><svg><use href="#next"/></svg></button></div></div><div class="panel mixer"><h2 class="section-label">Audio mixer</h2><div id="mixer"></div><div class="notice" id="audioNotice">Connect to your PC to access active audio sessions.</div></div></div></section>
+<section class="page"><div class="page-head"><h1>Custom deck</h1><button id="editCustom" class="edit-btn"><svg><use href="#edit"/></svg><span>Edit deck</span></button></div><div id="customGrid" class="custom-grid"></div></section>
+</div></main>
+<nav class="bottom" aria-label="Deck pages"><button class="nav-btn active" data-page="0"><svg><use href="#home"/></svg>Overview</button><button class="nav-btn" data-page="1"><svg><use href="#music"/></svg>Media</button><button class="nav-btn" data-page="2"><svg><use href="#sliders"/></svg>Custom</button></nav>
+<div class="footer"><button id="macroStatus" class="macro-status hidden" title="Cancel running macro"></button><span class="sub" id="footerHint">Swipe to navigate</span><div class="dots"><button data-page="0" aria-label="Overview page" class="active"></button><button data-page="1" aria-label="Media page"></button><button data-page="2" aria-label="Custom page"></button></div></div>
+</div><div id="widgetParking" hidden>
+<div class="extra-widget" data-widget="vram"><span>Video memory</span><strong id="vramValue">—</strong><small id="vramDetail">VRAM</small></div>
+<div class="extra-widget" data-widget="clock"><span>CPU clock</span><strong id="cpuClockValue">—</strong><small>Reported frequency</small></div>
+<div class="extra-widget" data-widget="network"><span>Network</span><strong id="networkValue">—</strong><small id="networkDetail">Download / upload</small></div>
+<div class="extra-widget" data-widget="disk"><span>System disk</span><strong id="diskValue">—</strong><small id="diskDetail">Disk usage</small></div>
+<div class="extra-widget" data-widget="uptime"><span>PC uptime</span><strong id="uptimeValue">—</strong><small>Since system boot</small></div>
+<div class="extra-widget" data-widget="fans"><span>Cooling</span><strong id="fanValue">—</strong><small id="fanDetail">Fan speed where available</small></div>
+</div><div class="ambient" id="ambientView" hidden><div class="ambient-main"><span id="ambientDate"></span><strong id="ambientClock">00:00</strong><div id="ambientTrack">Nothing playing</div><div id="ambientArtist"></div></div><div class="ambient-stats"><span id="ambientCpu">CPU —</span><span id="ambientGpu">GPU —</span><span id="ambientRam">RAM —</span></div><span class="ambient-hint">Tap to return to deck</span></div><div id="toast" class="toast" role="status"></div><div class="overlay" id="overlay"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><h2 id="modalTitle"></h2><button id="close" aria-label="Close">×</button></div><div id="modalBody"></div></div></div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const icon=n=>'<svg aria-hidden="true"><use href="#'+n+'"/></svg>';
+function read(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
+const initialToken=new URLSearchParams(location.hash.slice(1)).get('token');
+if(initialToken&&/^[A-Za-z0-9_-]{32,100}$/.test(initialToken)){save('deck-token',initialToken);history.replaceState(null,'',location.pathname)}
+let token=read('deck-token','');window.addEventListener('hashchange',()=>{let t=new URLSearchParams(location.hash.slice(1)).get('token');if(t&&/^[A-Za-z0-9_-]{32,100}$/.test(t)){token=t;save('deck-token',t);history.replaceState(null,'',location.pathname);stopped=false;poll()}});
+const defaults={haptic:true,awake:true,reconnect:true,autoOpen:true,accent:'#a7baff',wallpaper:'plain',autoProfiles:false,realIcons:true,ambient:0};
+let settings={...defaults,...read('deck-settings',{})},connected=false,polling=false,stopped=false,latest=null,sessionsKey='',audioBusy=new Set(),seekBusy=false;
+const wallpapers={plain:'transparent',blue:'radial-gradient(ellipse at 20% 15%,#222b4655,transparent 65%)',purple:'radial-gradient(ellipse at 80% 25%,#38264a66,transparent 70%)',green:'radial-gradient(ellipse at 30% 15%,#20463b66,transparent 65%)'};
+function theme(){document.documentElement.style.setProperty('--accent',settings.accent);document.documentElement.style.setProperty('--wallpaper',wallpapers[settings.wallpaper]||wallpapers.plain)}theme();
+const icons=['camera','record','terminal','folder','keyboard','volume','browser','code','blender','steam','music','sliders','home','mic','headphones','share'];
+const colors=['#a7baff','#87d9b5','#c5a8ff','#f2bc85','#f09ba6'];
+let apps=read('deck-apps-v1',[{name:'Blender',icon:'blender',color:'#f9a261',type:'app',id:'blender'},{name:'VS Code',icon:'code',color:'#75b9f1',type:'app',id:'vscode'},{name:'Steam',icon:'steam',color:'#a8c6eb',type:'app',id:'steam'},{name:'Browser',icon:'browser',color:'#d9b47d',type:'app',id:'browser'}]);
+let custom=read('deck-custom-v1',[{name:'Screenshot',icon:'camera',type:'hotkey',keys:'WIN+SHIFT+S'},{name:'Screen record',icon:'record',type:'hotkey',keys:'WIN+ALT+R'},{name:'Terminal',icon:'terminal',type:'app',id:'terminal'},{name:'Files',icon:'folder',type:'app',id:'files'},{name:'Paste',icon:'keyboard',type:'hotkey',keys:'CTRL+V'},{name:'Mute audio',icon:'volume',type:'hotkey',keys:'VOLUME_MUTE'},{name:'Open browser',icon:'browser',type:'app',id:'browser'}]);
+const clone=value=>JSON.parse(JSON.stringify(value));
+const defaultWidgets=[{id:'cpu',wide:true},{id:'gpu',wide:true},{id:'ram',wide:true}];
+const widgetNames={cpu:'CPU',gpu:'GPU',ram:'Memory',vram:'Video memory',clock:'CPU clock',network:'Network speed',disk:'System disk',uptime:'PC uptime',fans:'Cooling / fans'};
+let profiles=read('deck-profiles-v1',null);
+if(!Array.isArray(profiles)||!profiles.length)profiles=[{id:'default',name:'Default',apps,custom,widgets:clone(defaultWidgets),rules:[]}];
+let manualId=read('deck-manual-profile','default');
+if(!profiles.some(p=>p.id===manualId))manualId=profiles[0].id;
+let activeProfile=profiles.find(p=>p.id===manualId),autoHold=null,foregroundName=null;
+apps=activeProfile.apps;custom=activeProfile.custom;
+let iconCache=new Map(),customIconCache=new Map(),iconPending=false,iconRetry=new Map(),lastActivity=Date.now(),lastMacroId='';
+function storeProfiles(){try{localStorage.setItem('deck-profiles-v1',JSON.stringify(profiles));localStorage.setItem('deck-manual-profile',JSON.stringify(manualId))}catch{toast('Phone storage is full — save a PC backup before closing the deck')}}
+function activateProfile(id){
+  const next=profiles.find(p=>p.id===id);if(!next)return;
+  activeProfile=next;apps=next.apps;custom=next.custom;editApps=false;editCustom=false;appPage=0;render();
+}
+function selectProfile(id){manualId=id;autoHold=foregroundName;storeProfiles();activateProfile(id)}
+function syncProfile(data){
+  foregroundName=data.performance?.foreground||null;
+  if(autoHold!==foregroundName)autoHold=null;
+  if(!settings.autoProfiles||autoHold===foregroundName&&autoHold!==null||$('#overlay').classList.contains('open')||editApps||editCustom||data.macro?.status==='running')return;
+  const match=foregroundName&&profiles.find(p=>p.rules?.includes(foregroundName.toLowerCase()));
+  const id=match?.id||manualId;if(activeProfile.id!==id)activateProfile(id);
+}
+let editApps=false,editCustom=false,page=0,toastTimer,wakeLock,activePicker=null;
+let discordVoiceRevision=-1, discordVoice=null;
+let appPage=0,appLayoutKey="";
+storeProfiles();
+function haptic(){if(!settings.haptic)return;try{if(window.DeckApp)window.DeckApp.haptic();else navigator.vibrate?.(12)}catch{}}
+function toast(text){$('#toast').textContent=text;$('#toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),2700);haptic()}
+function go(n){page=Math.max(0,Math.min(2,n));$('#track').style.transform='translateX(-'+page*100+'%)';$$('[data-page]').forEach(b=>b.classList.toggle('active',+b.dataset.page===page));$$('.page').forEach((p,i)=>{p.setAttribute('aria-hidden',i!==page);p.inert=i!==page});haptic()}
+go(0);$$('[data-page]').forEach(b=>b.onclick=()=>go(+b.dataset.page));
+let sx=0,sy=0;$('#viewport').addEventListener('touchstart',e=>{if(e.target.closest('input'))return;sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});$('#viewport').addEventListener('touchend',e=>{if(e.target.closest('input'))return;let dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(matchMedia('(orientation:portrait)').matches)[dx,dy]=[dy,-dx];if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.25)go(page+(dx<0?1:-1))},{passive:true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(activePicker){e.preventDefault();activePicker.close(true)}else closeModal();return}if($('#overlay').classList.contains('open')||e.target.matches('input'))return;if(e.key==='ArrowRight')go(page+1);if(e.key==='ArrowLeft')go(page-1)});
+async function api(path,body){if(!token)throw Error('Phone not paired. Run Pair Phone on the PC.');let ctrl=new AbortController(),t=setTimeout(()=>ctrl.abort(),9000);try{let r=await fetch(path,{cache:'no-store',method:body?'POST':'GET',headers:{Authorization:'Bearer '+token,...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined,signal:ctrl.signal});let data=await r.json();if(!r.ok)throw Error(data.error||'Connection failed');return data}catch(e){if(e.name==='AbortError'||ctrl.signal.aborted)throw Error('The PC did not reply in time. No automatic retry was made.');throw e}finally{clearTimeout(t)}}
+async function action(body,success,quiet=false){if(!connected){toast('PC disconnected — reconnect USB');return false}try{await api('/api/action',body);if(success&&!quiet)toast(success);else haptic();return true}catch(e){toast(e.message==='Failed to fetch'?'PC disconnected':e.message);return false}}
+function setConnected(on,msg=''){connected=on;let el=$('#connection');el.classList.toggle('connected',on);el.classList.toggle('offline',!on);el.querySelector('span').textContent=on?'USB connected':(token?'USB disconnected':'Not paired');$('#computerName').textContent=on?latest?.computer||'Windows PC':msg||'Waiting for PC';if(!on){for(let id of ['cpuVal','gpuVal','cpuTemp','gpuTemp','ramVal','ramPct'])$('#'+id).textContent='—';$('#ramTotal').textContent='/ — GB';$('#ramBar').style.width='0%';$('#trackName').textContent='PC disconnected';$('#artist').textContent='Reconnect your USB cable';$('#audioNotice').textContent='Connect to your PC to access audio sessions.';$('#mixer').replaceChildren();sessionsKey='';audioBusy.clear();for(const id of ['vramValue','cpuClockValue','networkValue','diskValue','uptimeValue','fanValue'])$('#'+id).textContent='—';$('#vramDetail').textContent='VRAM';$('#networkDetail').textContent='Download / upload';$('#diskDetail').textContent='Disk usage';$('#fanDetail').textContent='Fan speed where available';$('#macroStatus').classList.add('hidden');$('#footerHint').classList.remove('hidden');renderDiscordState(null,true);$('#progress').disabled=true;for(let id of ['cpuLine','cpuFill','gpuLine','gpuFill'])$('#'+id).removeAttribute('d')}}
+const historyData={cpu:[],gpu:[]};
+function graph(id,n){if(n==null){$('#'+id+'Line').removeAttribute('d');$('#'+id+'Fill').removeAttribute('d');return}let a=historyData[id];if(!a.length)a.push(...Array(15).fill(n));a.push(n);a.shift();let path=a.map((x,i)=>(i?'L':'M')+(i*200/(a.length-1)).toFixed(1)+' '+(45-x*.42).toFixed(1)).join(' ');$('#'+id+'Line').setAttribute('d',path);$('#'+id+'Fill').setAttribute('d',path+' L200 45 L0 45 Z')}
+const fmt=(v,suffix='')=>Number.isFinite(v)?Math.round(v)+suffix:'—';
+const durationFmt=v=>Math.floor((v||0)/60)+':'+String(Math.floor((v||0)%60)).padStart(2,'0');
+function renderDiscordState(state,reset=false){
+  if(reset){discordVoiceRevision=-1;discordVoice=null}
+  else if(state&&Number.isFinite(state.revision)&&state.revision>=discordVoiceRevision){
+    discordVoiceRevision=state.revision;discordVoice=state;
+  }
+  const controls=[['Microphone','muted','mic','mic-off','Mute microphone','Unmute microphone'],['Deafen','deafened','headphones','headphones-off','Deafen','Undeafen']];
+  for(const [id,field,normal,off,label,activeLabel] of controls){
+    const b=$('[data-discord="'+id+'"]');if(!b)continue;
+    const value=discordVoice?.[field];
+    b.dataset.state=value===true?'on':value===false?'off':'unknown';
+    const name=value===true?activeLabel:label;
+    if(value===true||value===false)b.setAttribute('aria-pressed',String(value));else b.removeAttribute('aria-pressed');
+    b.setAttribute('aria-label',name);
+    b.title=name+(value==null?' · State unavailable':'');
+    const glyph=value===true?off:normal;
+    if(b.dataset.glyph!==glyph){b.dataset.glyph=glyph;b.innerHTML=icon(glyph)}
+  }
+}
+function update(data){latest=data;setConnected(true);$('#cpuVal').textContent=fmt(data.cpu,'%');$('#gpuVal').textContent=fmt(data.gpu,'%');$('#cpuTemp').textContent=fmt(data.cpu_temp,'°C');$('#gpuTemp').textContent=fmt(data.gpu_temp,'°C');$('#ramPct').textContent=fmt(data.ram_pct,'%');$('#ramVal').textContent=data.ram_used??'—';$('#ramTotal').textContent='/ '+(data.ram_total??'—')+' GB';$('#ramBar').style.width=(data.ram_pct||0)+'%';graph('cpu',data.cpu);graph('gpu',data.gpu);let m=data.media||{};$('#trackName').textContent=m.title||'Nothing playing';$('#artist').textContent=m.artist||'Windows media';$('#mediaPlay').innerHTML=icon(m.playing===true?'pause':'play');$('#mediaPlay').setAttribute('aria-label',m.playing===true?'Pause':m.playing===false?'Play':'Play / pause');if(!seekBusy){$('#progress').max=Math.max(1,m.duration||1);$('#progress').value=Math.min(m.duration||0,m.position||0);$('#elapsed').textContent=durationFmt(m.position);$('#duration').textContent=durationFmt(m.duration)}$('#progress').disabled=!m.seek;renderMixer(data.audio||[]);$$('[data-discord]').forEach(b=>{b.title=data.discord?.includes(b.dataset.discord)?(data.discord_bindings?.[b.dataset.discord]||'Send keybind'):'Long-press to configure '+b.dataset.discord;b.style.opacity=data.discord_input==='direct'||data.discord?.includes(b.dataset.discord)?'1':'.45'});renderDiscordState(data.discord_input==='direct'?data.discord_voice:null,data.discord_input!=='direct');settings.autoOpen=data.auto_open;save('deck-settings',settings);updateExtras(data)}
+async function poll(){if(polling||stopped||document.hidden)return;polling=true;try{let data=await api('/api/state');update(data)}catch(e){let was=connected;setConnected(false);if(was&&!settings.reconnect)stopped=true}finally{polling=false}}
+poll();setInterval(poll,850);document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});
+const volumeQueues=new Map();
+function volumeQueue(id){
+  if(!volumeQueues.has(id))volumeQueues.set(id,{value:null,pending:false,timer:null,dragging:false,release:false});
+  return volumeQueues.get(id);
+}
+function queueVolume(id,value,release=false){
+  let q=volumeQueue(id);q.value=value;q.release=q.release||release;audioBusy.add(id);
+  if(!q.pending&&!q.timer)q.timer=setTimeout(()=>flushVolume(id),release?0:70);
+}
+async function flushVolume(id){
+  let q=volumeQueue(id);if(q.timer){clearTimeout(q.timer);q.timer=null}
+  if(q.pending)return;
+  let value=q.value;q.value=null;
+  if(value===null){if(q.release&&!q.dragging){audioBusy.delete(id);q.release=false}return}
+  q.pending=true;
+  try{
+    if(!connected)throw Error('PC disconnected');
+    await api('/api/action',{type:'audio',id,volume:value});
+  }catch(e){toast(e.message||'Audio control failed')}
+  finally{
+    q.pending=false;
+    if(q.value!==null){q.timer=setTimeout(()=>flushVolume(id),q.release?0:55)}
+    else if(q.release&&!q.dragging){audioBusy.delete(id);q.release=false;poll()}
+  }
+}
+function renderMixer(rows){
+  let m=$('#mixer');$('#audioNotice').textContent=rows.length?'Active Windows audio sessions':'No active audio sessions (check PC audio setup).';
+  let key=rows.map(r=>r.id).join('|');
+  if(key!==sessionsKey&&!audioBusy.size){
+    sessionsKey=key;m.replaceChildren();
+    for(const r of rows){
+      let row=document.createElement('div');row.className='mix-row';row.dataset.sid=r.id;
+      let label=document.createElement('label');label.textContent=r.name;label.title=r.name;
+      let input=document.createElement('input');input.type='range';input.min=0;input.max=100;input.className='range';input.setAttribute('aria-label',r.name+' volume');
+      let out=document.createElement('output');let mute=document.createElement('button');mute.className='mute-button';mute.innerHTML=icon('volume');mute.setAttribute('aria-label','Mute '+r.name);
+      input.onpointerdown=()=>{let q=volumeQueue(r.id);q.dragging=true;q.release=false;audioBusy.add(r.id)};
+      input.oninput=()=>{out.textContent=input.value+'%';queueVolume(r.id,+input.value)};
+      const finish=()=>{let q=volumeQueue(r.id);q.dragging=false;queueVolume(r.id,+input.value,true)};
+      input.onchange=finish;input.onpointerup=finish;input.onpointercancel=finish;
+      mute.onclick=async()=>{let v=latest?.audio?.find(a=>a.id===r.id);if(await action({type:'audio',id:r.id,mute:!v?.muted},null,true))mute.classList.toggle('muted',!v?.muted);poll()};
+      row.append(label,input,out,mute);m.append(row)
+    }
+  }
+  for(const row of m.children){let r=rows.find(x=>x.id===row.dataset.sid);if(!r||audioBusy.has(r.id))continue;row.querySelector('input').value=r.volume;row.querySelector('output').textContent=r.volume+'%';row.querySelector('button').classList.toggle('muted',r.muted);row.querySelector('button').setAttribute('aria-pressed',r.muted?'true':'false')}
+}
+async function mediaControl(id,b){
+  if(!connected){toast('PC disconnected — reconnect USB');return}
+  if(b.disabled)return;b.disabled=true;
+  try{
+    const result=await api('/api/action',{type:'media',id});
+    haptic();const confirmed=['session_confirmed','app_command_confirmed'].includes(result.media_method);
+    if(confirmed){toast('Playback state confirmed');await poll()}
+    else{toast('Media command sent — playback not confirmed');poll()}
+  }catch(e){toast(e.message||'Media command failed')}
+  finally{b.disabled=false}
+}
+for(const [id,buttonId] of Object.entries({prev:'mediaPrev',play:'mediaPlay',next:'mediaNext'})){
+  $('#'+buttonId).onclick=e=>mediaControl(id,e.currentTarget);
+}
+$('#progress').onpointerdown=()=>seekBusy=true;$('#progress').oninput=()=>{seekBusy=true;$('#elapsed').textContent=durationFmt(+$('#progress').value)};
+$('#progress').onchange=async()=>{await action({type:'media',id:'seek',position:+$('#progress').value},null,true);seekBusy=false;poll()};$('#progress').onpointercancel=()=>seekBusy=false;
+const discordDefaults={'Microphone':'CTRL+ALT+SHIFT+F9','Deafen':'CTRL+ALT+SHIFT+F10','Screen sharing':'CTRL+ALT+SHIFT+F11','Disconnect':'CTRL+ALT+SHIFT+F12'};
+
+function createPicker(id,options,{value='',label='Choose an option',mode='menu',onChange=()=>{}}={}){
+  const host=$('#'+id),menu=mode!=='segments',buttons=new Map();
+  host.className='picker'+(mode==='icons'?' picker-icons':!menu?' picker-segments':'');
+  host.setAttribute('role','group');host.setAttribute('aria-label',label);
+  let all=options.slice(),selected=all.some(o=>o.value===value)?value:'',filter='',expanded=false;
+  const list=document.createElement('div');list.className='picker-options';list.id=id+'Options';
+  let trigger,triggerText;
+  if(menu){
+    trigger=document.createElement('button');trigger.type='button';trigger.className='picker-trigger';
+    trigger.setAttribute('aria-label',label);trigger.setAttribute('aria-expanded','false');trigger.setAttribute('aria-controls',list.id);
+    triggerText=document.createElement('span');triggerText.className='choice-text';
+    const chevron=document.createElement('span');chevron.className='chevron';chevron.setAttribute('aria-hidden','true');
+    trigger.append(triggerText,chevron);host.append(trigger);list.hidden=true;
+    trigger.onclick=()=>expanded?close():open();
+    trigger.onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();open();focusOption(e.key==='ArrowUp'?-1:0)}};
+  }
+  host.append(list);
+  function textFor(target,option){target.replaceChildren();const name=document.createElement('span');name.textContent=option?.label||label;target.append(name);if(option?.detail){const detail=document.createElement('small');detail.textContent=option.detail;target.append(detail)}}
+  function sync(){
+    for(const [v,b] of buttons)b.setAttribute('aria-pressed',String(v===selected));
+    if(!menu)return;
+    const option=all.find(o=>o.value===selected);
+    textFor(triggerText,option);
+    trigger.querySelector('svg')?.remove();
+    if(option?.icon&&icons.includes(option.icon))trigger.insertAdjacentHTML('afterbegin',icon(option.icon));
+    trigger.setAttribute('aria-label',label+(option?': '+option.label:''));
+  }
+  function choose(v){
+    if(!all.some(o=>o.value===v))return;
+    const changed=selected!==v;selected=v;sync();
+    if(menu)close(true);
+    if(changed)return onChange(v);
+  }
+  function draw(){
+    buttons.clear();list.replaceChildren();
+    const matches=all.filter(o=>!filter||o.label.toLowerCase().includes(filter));
+    for(const option of matches){
+      const button=document.createElement('button');button.type='button';button.className='choice';
+      if(option.icon&&icons.includes(option.icon))button.innerHTML=icon(option.icon);
+      const text=document.createElement('span');text.className='choice-text';textFor(text,option);button.append(text);
+      const check=document.createElement('span');check.className='check';check.textContent='✓';check.setAttribute('aria-hidden','true');button.append(check);
+      button.onclick=()=>choose(option.value);buttons.set(option.value,button);list.append(button);
+    }
+    if(!matches.length){const empty=document.createElement('div');empty.className='picker-empty';empty.textContent='No matching options';list.append(empty)}
+    sync();
+  }
+  function focusOption(index){const choices=[...buttons.values()];if(choices.length)choices[(index+choices.length)%choices.length].focus()}
+  list.onkeydown=e=>{
+    if(!['ArrowDown','ArrowUp','ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+    const choices=[...buttons.values()];if(!choices.length)return;e.preventDefault();
+    const current=choices.indexOf(document.activeElement);
+    const index=e.key==='Home'?0:e.key==='End'?choices.length-1:(current+(e.key==='ArrowDown'||e.key==='ArrowRight'?1:-1)+choices.length)%choices.length;
+    focusOption(index);
+  };
+  function close(focus=false){if(!menu)return;expanded=false;list.hidden=true;trigger.setAttribute('aria-expanded','false');if(activePicker===control)activePicker=null;if(focus)trigger.focus()}
+  function open(){if(!menu)return;if(activePicker&&activePicker!==control)activePicker.close();activePicker=control;expanded=true;list.hidden=false;trigger.setAttribute('aria-expanded','true')}
+  const control={host,close,open,get value(){return selected},
+    setValue(v){selected=all.some(o=>o.value===v)?v:'';sync()},
+    setOptions(next){all=next.slice();if(!all.some(o=>o.value===selected))selected='';draw()},
+    setFilter(query){filter=query.trim().toLowerCase();draw();if(menu)open()}
+  };
+  draw();return control;
+}
+document.addEventListener('pointerdown',e=>{if(activePicker&&!activePicker.host.contains(e.target))activePicker.close()});
+function discordSettings(){
+  modal('Discord shortcuts','<div class="setting"><div><b>Control method</b><p>Scan-code input is the default.</p></div><div id="discordMode"></div></div><p class="notice">Discord UI identifies your own accessible voice controls without switching focus. Check which controls Discord exposes before testing. No action is retried automatically.</p><div class="deck-form-row"><button id="discordCheck" class="secondary">Check controls</button></div><p class="notice dc-check-result" id="discordCheckResult"></p><p class="notice">Set the same combinations in Discord → User Settings → Keybinds. Select an action, click Record Keybind, then tap its button on the deck.</p><div id="discordFields"></div><p class="notice">Use only actions Discord provides. Long-press a Discord button to edit its shortcut.</p>');
+  const picker=createPicker('discordMode',[{value:'scan',label:'Scan code'},{value:'virtual',label:'Virtual key'},{value:'legacy',label:'Legacy key'},{value:'direct',label:'Discord UI (no focus)'}],{value:latest?.discord_input||'scan',label:'Control method',onChange:async value=>{
+    if(await action({type:'preference',name:'discord_input',value},'Discord input method saved')){if(latest)latest.discord_input=value;if(value!=='direct')renderDiscordState(null,true);poll()}
+    else picker.setValue(latest?.discord_input||'scan');
+  }});
+  $('#discordCheck').onclick=async()=>{
+    const button=$('#discordCheck'),output=$('#discordCheckResult');button.disabled=true;output.textContent='Checking accessible Discord controls…';
+    try{
+      const data=await api('/api/action',{type:'discord_diagnose'}),r=data.report;
+      if(!output.isConnected)return;
+      const lines=['Discord windows: '+r.windows+' · Buttons scanned: '+r.buttons_scanned];
+      for(const [name,c] of Object.entries(r.controls||{}))lines.push(name+': '+(c.ready?'Identified':c.reason==='ambiguous'?'Ambiguous':c.reason==='no_voice_pair'?'Voice strip not identified':'Not exposed')+' ('+c.visible+' visible)');
+      if(!r.windows)lines.push('Open the Discord desktop window, not minimized.');
+      else if(!r.buttons_scanned)lines.push('Try EnableDiscordAccessibility.bat on the PC after quitting Discord, then check again.');
+      else if(!Object.values(r.controls||{}).some(c=>c.ready))lines.push('Run DiagnoseDiscord.bat on the PC and share its result.');
+      output.textContent=lines.join('\n');
+    }catch(e){if(output.isConnected)output.textContent=e.message||'Check failed. Run DiagnoseDiscord.bat.'}
+    finally{button.disabled=false}
+  };
+  for(const [id,defaultValue] of Object.entries(discordDefaults)){
+    let item=document.createElement('div');item.className='dc-binding';
+    let name=document.createElement('label');name.textContent=id;
+    let row=document.createElement('div');row.className='dc-binding-row';
+    let field=document.createElement('input');field.type='text';field.maxLength=80;field.value=latest?.discord_bindings?.[id]??defaultValue;field.placeholder=defaultValue;
+    field.setAttribute('aria-label',id+' shortcut');
+    let saveBtn=document.createElement('button');saveBtn.className='primary';saveBtn.textContent='Save';
+    saveBtn.onclick=async()=>{if(await action({type:'discord_binding',id,keys:field.value.trim()},'Shortcut saved')){poll();saveBtn.textContent='Saved';setTimeout(()=>saveBtn.textContent='Save',900)}};
+    row.append(field,saveBtn);item.append(name,row);$('#discordFields').append(item)
+  }
+}
+$('#discordSettings').onclick=discordSettings;
+$$('[data-discord]').forEach(b=>{
+  let t,held=false,x,y;
+  b.addEventListener('pointerdown',e=>{held=false;x=e.clientX;y=e.clientY;t=setTimeout(()=>{held=true;discordSettings()},500)});
+  b.addEventListener('pointermove',e=>{if(Math.abs(e.clientX-x)>10||Math.abs(e.clientY-y)>10)clearTimeout(t)});
+  ['pointerup','pointercancel','pointerleave'].forEach(k=>b.addEventListener(k,()=>clearTimeout(t)));
+  b.onclick=async()=>{
+    if(held||b.disabled)return;
+    if(latest?.discord_input!=='direct'){b.disabled=true;try{await action({type:'discord',id:b.dataset.discord},b.dataset.discord+' shortcut sent (not verified)')}finally{b.disabled=false}return}
+    if(!connected){toast('PC disconnected — reconnect USB');return}
+    const buttons=$$('[data-discord]');buttons.forEach(x=>x.disabled=true);haptic();
+    try{
+      const result=await api('/api/action',{type:'discord',id:b.dataset.discord});
+      if(connected&&latest?.discord_input==='direct')renderDiscordState(result.discord_voice);
+      if(!['Microphone','Deafen'].includes(b.dataset.discord))toast(b.dataset.discord+' control invoked');
+    }catch(e){toast(e.message==='Failed to fetch'?'PC disconnected':e.message)}
+    finally{buttons.forEach(x=>x.disabled=false);poll()}
+  }
+});
+
+function paintTileIcon(el,item){
+  el.innerHTML=icon(icons.includes(item.icon)?item.icon:'keyboard');
+  if(item.iconMode==='custom'&&item.customIcon){el.dataset.customIcon=item.customIcon;const encoded=customIconCache.get(item.customIcon);if(encoded)putImage(el,encoded)}
+  else if(settings.realIcons&&item.type==='app'&&item.iconMode!=='builtin'){el.dataset.pcIcon=item.id;const encoded=iconCache.get(item.id);if(encoded)putImage(el,encoded)}
+}
+function putImage(el,encoded){
+  if(typeof encoded!=='string'||encoded.length>240000||!encoded.startsWith('iVBORw0KGgo'))return;
+  let img=document.createElement('img');img.alt='';img.src='data:image/png;base64,'+encoded;el.replaceChildren(img);
+}
+async function refreshTileIcons(){
+  if(!connected||iconPending)return;
+  const pc=[...new Set($$('[data-pc-icon]').map(e=>e.dataset.pcIcon))].filter(id=>!iconCache.has(id)&&(!iconRetry.has(id)||Date.now()-iconRetry.get(id)>60000)).slice(0,24);
+  const ci=[...new Set($$('[data-custom-icon]').map(e=>e.dataset.customIcon))].filter(id=>!customIconCache.has(id)&&(!iconRetry.has('c:'+id)||Date.now()-iconRetry.get('c:'+id)>60000)).slice(0,12);
+  if(!pc.length&&!ci.length)return;iconPending=true;
+  try{
+    if(pc.length){pc.forEach(i=>iconRetry.set(i,Date.now()));let r=await api('/api/action',{type:'app_icons',ids:pc});for(const [id,value] of Object.entries(r.icons||{}))iconCache.set(id,value)}
+    if(ci.length){ci.forEach(i=>iconRetry.set('c:'+i,Date.now()));let r=await api('/api/action',{type:'custom_icon_read',ids:ci});for(const [id,value] of Object.entries(r.icons||{}))customIconCache.set(id,value)}
+    for(const el of $$('[data-pc-icon]'))if(iconCache.has(el.dataset.pcIcon))putImage(el,iconCache.get(el.dataset.pcIcon));
+    for(const el of $$('[data-custom-icon]'))if(customIconCache.has(el.dataset.customIcon))putImage(el,customIconCache.get(el.dataset.customIcon));
+  }catch{}finally{iconPending=false}
+}
+function gridRows(items,cols,forceSmall=false){
+  let rows=0,used=0;
+  for(const item of items){
+    const span=item.wide&&!forceSmall?cols:1;
+    if(used+span>cols){rows++;used=0}
+    used+=span;if(used===cols){rows++;used=0}
+  }
+  return rows+(used?1:0);
+}
+function widgetGridPlan(items,width,height){
+  const limit=Math.max(1,Math.floor((height+5)/65));
+  const maxCols=width>=420?4:width>=225?3:2;
+  let cols=2,small=false,rows=gridRows(items,cols);
+  while(rows>limit&&cols<maxCols){cols++;rows=gridRows(items,cols)}
+  if(rows>limit){small=true;cols=maxCols;rows=gridRows(items,cols,true)}
+  rows=Math.max(1,rows);const rowHeight=(height-(rows-1)*5)/rows;
+  return {cols,rows,small,compact:rowHeight<92,dense:rowHeight<58};
+}
+function fitWidgets(){
+  const panel=$('#widgetPanel');
+  if(!panel.classList.contains('customized')){panel.classList.remove('compact','dense');return}
+  const nodes=[...panel.children].filter(n=>n.dataset.widget);
+  const plan=widgetGridPlan(nodes.map(n=>({wide:n.classList.contains('widget-wide')})),panel.clientWidth-14,panel.clientHeight-14);
+  panel.style.setProperty('--widget-cols',plan.cols);panel.style.setProperty('--widget-rows',plan.rows);
+  panel.classList.toggle('compact',plan.compact);panel.classList.toggle('dense',plan.dense);
+  for(const n of nodes)n.classList.toggle('fit-small',plan.small);
+}
+function renderDashboard(){
+  const panel=$('#widgetPanel'),parking=$('#widgetParking'),launcher=$('#launcherPanel'),layout=activeProfile.widgets||defaultWidgets;
+  const nodes=Object.fromEntries($$('[data-widget]').map(n=>[n.dataset.widget,n]));
+  Object.values(nodes).forEach(n=>parking.append(n));panel.replaceChildren();
+  const original=JSON.stringify(layout)===JSON.stringify(defaultWidgets);
+  panel.classList.toggle('customized',!original);
+  for(const w of layout){const n=nodes[w.id];if(!n)continue;n.classList.toggle('widget-wide',!!w.wide);if(original&&w.id==='ram')launcher.insertBefore(n,launcher.firstChild);else panel.append(n)}
+  if(!layout.length){const n=document.createElement('div');n.className='notice';n.textContent='No monitoring widgets. Tap Layout to add one.';panel.append(n)}
+  for(const n of [...panel.children])if(!n.dataset.widget&&layout.length)n.remove();
+  fitWidgets();
+}
+function showLayout(){
+  const profile=activeProfile;
+  modal('Dashboard layout','<p class="notice">Choose cards, order and preferred width. The overview automatically fits them on screen.</p><div id="layoutRows"></div><div class="modal-buttons"><button id="resetLayout" class="secondary">Reset layout</button><button id="doneLayout" class="primary">Done</button></div>');
+  const draw=()=>{
+    let list=profile.widgets;const rowParent=$('#layoutRows');rowParent.replaceChildren();
+    const ordered=[...list.map(x=>x.id),...Object.keys(widgetNames).filter(x=>!list.some(w=>w.id===x))];
+    for(const id of ordered){let i=list.findIndex(w=>w.id===id),row=document.createElement('div');row.className='deck-mini-row';let n=document.createElement('span');n.className='row-name';n.textContent=widgetNames[id];row.append(n);
+      function btn(label,fn,disabled=false,selected=false){let b=document.createElement('button');b.className='secondary'+(selected?' selected':'');b.textContent=label;b.disabled=disabled;b.onclick=()=>{fn();storeProfiles();renderDashboard();draw()};row.append(b)}
+      btn(i<0?'Add':'Hide',()=>{if(i<0)list.push({id,wide:false});else list.splice(i,1)},false,i>=0);
+      if(i>=0){btn(list[i].wide?'Wide':'Small',()=>list[i].wide=!list[i].wide);btn('↑',()=>{[list[i-1],list[i]]=[list[i],list[i-1]]},i===0);btn('↓',()=>{[list[i+1],list[i]]=[list[i],list[i+1]]},i===list.length-1)}
+      rowParent.append(row)
+    }
+  };
+  draw();$('#resetLayout').onclick=()=>{profile.widgets=clone(defaultWidgets);storeProfiles();renderDashboard();draw()};$('#doneLayout').onclick=closeModal;
+}
+function showProfiles(){
+  modal('Deck profiles','<label>Switch profile</label><div id="profilePicker"></div><div class="setting"><div><b>Automatic switching</b><p>Match the active PC app to a profile.</p></div><button id="autoProfilesToggle" class="switch" role="switch" aria-label="Automatic profiles"></button></div><p class="notice" id="foregroundNote"></p><label for="profileName">Profile name</label><input type="text" id="profileName" maxlength="50"><label for="profileRules">Auto-switch apps (executable names, comma separated)</label><input type="text" id="profileRules" placeholder="blender.exe, code.exe"><div class="deck-form-row"><button id="useForeground" class="secondary">Use active app</button><button id="saveProfile" class="primary">Save profile</button></div><div class="setting"><div><b>New profile</b><p>Copy this layout into a new profile.</p></div><button class="secondary" id="newProfile">Create</button></div><div class="modal-buttons"><button id="deleteProfile" class="secondary">Delete profile</button></div>');
+  createPicker('profilePicker',profiles.map(p=>({value:p.id,label:p.name})),{value:activeProfile.id,label:'Profile',onChange:id=>{selectProfile(id);showProfiles()}});
+  $('#autoProfilesToggle').classList.toggle('on',settings.autoProfiles);$('#autoProfilesToggle').setAttribute('aria-checked',String(settings.autoProfiles));$('#autoProfilesToggle').onclick=()=>{settings.autoProfiles=!settings.autoProfiles;autoHold=null;save('deck-settings',settings);showProfiles()};
+  $('#profileName').value=activeProfile.name;$('#profileRules').value=(activeProfile.rules||[]).join(', ');$('#foregroundNote').textContent=foregroundName?'Active PC app: '+foregroundName:'No active PC app detected';
+  $('#useForeground').disabled=!foregroundName;$('#useForeground').onclick=()=>{let rules=$('#profileRules').value.split(',').map(x=>x.trim()).filter(Boolean);if(!rules.includes(foregroundName))rules.push(foregroundName);$('#profileRules').value=rules.join(', ')};
+  $('#saveProfile').onclick=()=>{
+    const name=$('#profileName').value.trim(),rules=[...new Set($('#profileRules').value.split(',').map(x=>x.trim().toLowerCase()).filter(Boolean))];
+    if(!name||rules.length>16||rules.some(r=>!r.endsWith('.exe')||r.length>150||/[\/:]/.test(r)||r.includes('\\'))){toast('Enter a name and executable names ending in .exe');return}
+    if(profiles.some(p=>p.id!==activeProfile.id&&p.rules?.some(r=>rules.includes(r)))){toast('An app is already assigned to another profile');return}
+    activeProfile.name=name;activeProfile.rules=rules;storeProfiles();render();toast('Profile saved');closeModal();
+  };
+  $('#newProfile').disabled=profiles.length>=16;$('#newProfile').onclick=()=>{modal('Create profile','<label for="newProfileName">Name</label><input id="newProfileName" type="text" maxlength="50" placeholder="Gaming, Editing, Coding…"><div class="modal-buttons"><button class="secondary" id="blankProfile">Empty custom deck</button><button class="primary" id="copyProfile">Copy current</button></div>');
+    function create(copy){const name=$('#newProfileName').value.trim();if(!name){toast('Enter a profile name');return}const id='p-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7);profiles.push({id,name,apps:copy?clone(apps):[],custom:copy?clone(custom):[],widgets:clone(copy?activeProfile.widgets:defaultWidgets),rules:[]});selectProfile(id);showProfiles()}
+    $('#blankProfile').onclick=()=>create(false);$('#copyProfile').onclick=()=>create(true);
+  };
+  $('#deleteProfile').disabled=profiles.length<=1;$('#deleteProfile').onclick=()=>{modal('Delete this profile?','<p class="notice">Its layout and actions will be removed. Save a backup first if you want to keep them.</p><div class="modal-buttons"><button id="cancelProfileDelete" class="secondary">Cancel</button><button id="confirmProfileDelete" class="primary">Delete</button></div>');$('#cancelProfileDelete').onclick=showProfiles;$('#confirmProfileDelete').onclick=()=>{profiles=profiles.filter(p=>p.id!==activeProfile.id);selectProfile(profiles[0].id);showProfiles()}};
+}
+async function runTile(item){
+  if(item.type!=='macro')return action(item.type==='hotkey'?{type:'hotkey',keys:item.keys}:{type:'app',id:item.id},item.name+' sent');
+  if(!connected){toast('PC disconnected');return}
+  try{await api('/api/action',{type:'macro_start',steps:item.steps});toast('Macro started');poll()}catch(e){toast(e.message)}
+}
+function metricRate(n){return !Number.isFinite(n)?'—':n>=1048576?(n/1048576).toFixed(1)+' MB/s':(n/1024).toFixed(1)+' KB/s'}
+function updateExtras(data){
+  syncProfile(data);refreshTileIcons();
+  const p=data.performance||{},set=(id,value)=>{$('#'+id).textContent=value};
+  set('vramValue',Number.isFinite(p.vram_used_mb)?(p.vram_used_mb/1024).toFixed(1)+' GB':'—');set('vramDetail',Number.isFinite(p.vram_total_mb)?'of '+(p.vram_total_mb/1024).toFixed(1)+' GB':'VRAM unavailable');
+  set('cpuClockValue',Number.isFinite(p.cpu_mhz)?(p.cpu_mhz/1000).toFixed(2)+' GHz':'—');
+  set('networkValue','↓ '+metricRate(p.rx_bps));set('networkDetail','↑ '+metricRate(p.tx_bps));
+  set('diskValue',fmt(p.disk_pct,'%'));set('diskDetail','R '+metricRate(p.disk_read_bps)+' · W '+metricRate(p.disk_write_bps));
+  set('uptimeValue',Number.isFinite(p.uptime)?Math.floor(p.uptime/3600)+'h '+Math.floor(p.uptime%3600/60)+'m':'—');
+  set('fanValue',Number.isFinite(p.fan_rpm)?Math.round(p.fan_rpm)+' RPM':fmt(p.gpu_fan_pct,'%'));set('fanDetail',Number.isFinite(p.gpu_fan_pct)?'GPU fan '+fmt(p.gpu_fan_pct,'%'):'Fan speed where available');
+  const m=data.macro||{},status=$('#macroStatus');status.classList.toggle('hidden',m.status!=='running');$('#footerHint').classList.toggle('hidden',m.status==='running');status.textContent='Macro '+(m.step||0)+'/'+(m.total||0)+' · Cancel';
+  if(m.id&&m.id!==lastMacroId&&['done','failed','cancelled'].includes(m.status)){lastMacroId=m.id;toast(m.status==='done'?'Macro finished':m.status==='failed'?'Macro stopped at step '+m.step:'Macro cancelled')}
+}
+function showAmbient(){lastActivity=Date.now();$('#ambientView').hidden=false;updateAmbient()}
+function hideAmbient(){$('#ambientView').hidden=true;lastActivity=Date.now()}
+function updateAmbient(){
+  if($('#ambientView').hidden)return;
+  const now=new Date(),m=connected?latest?.media||{}:{};
+  $('#ambientClock').textContent=now.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',hour12:false});
+  $('#ambientDate').textContent=now.toLocaleDateString([], {weekday:'long',month:'short',day:'numeric'});
+  $('#ambientTrack').textContent=connected?m.title||'Nothing playing':'USB disconnected';$('#ambientArtist').textContent=m.artist||'';
+  $('#ambientCpu').textContent='CPU '+fmt(connected?latest?.cpu:null,'%');$('#ambientGpu').textContent='GPU '+fmt(connected?latest?.gpu:null,'%');$('#ambientRam').textContent='RAM '+fmt(connected?latest?.ram_pct:null,'%');
+}
+function showBackups(){
+  modal('Backup & restore','<p class="notice">Back up profiles, layouts, icons, shortcuts and preferences to a JSON file on this PC. Pairing tokens and local application paths are excluded.</p><div class="deck-form-row"><button id="saveBackup" class="primary">Save backup</button><button id="openBackups" class="secondary">Open PC folder</button></div><div id="backupList"></div>');
+  const root=$('#backupList');
+  async function load(){try{const data=await api('/api/action',{type:'backup_list'});if(!root.isConnected)return;root.replaceChildren();for(const id of data.backups||[]){let row=document.createElement('div');row.className='deck-mini-row';let n=document.createElement('span');n.className='row-name';n.textContent=id.slice(5,20).replace(/^(\d{4})(\d{2})(\d{2})-(\d{2})(\d{2})(\d{2})$/,'$1-$2-$3 $4:$5:$6');let b=document.createElement('button');b.className='secondary';b.textContent='Restore';b.onclick=()=>confirmRestore(id);row.append(n,b);root.append(row)}if(!root.children.length)root.textContent='No backups yet.'}catch(e){if(root.isConnected)root.textContent=e.message}}
+  $('#saveBackup').onclick=async()=>{const b=$('#saveBackup');b.disabled=true;try{await api('/api/action',{type:'backup_save',layout:{version:1,profiles,manualId,settings}});toast('Backup saved to PC');load()}catch(e){toast(e.message)}finally{b.disabled=false}};
+  $('#openBackups').onclick=()=>action({type:'open_local_folder',name:'backups'},'Backup folder opened');load();
+}
+function confirmRestore(id){
+  modal('Restore backup?','<p class="notice">This replaces the current phone profiles, layouts and preferences, and restores saved Discord and media preferences on the PC. It does not change app paths or pairing.</p><div class="modal-buttons"><button id="cancelRestore" class="secondary">Cancel</button><button id="applyRestore" class="primary">Restore</button></div>');
+  $('#cancelRestore').onclick=showBackups;$('#applyRestore').onclick=async()=>{const b=$('#applyRestore');b.disabled=true;try{const result=await api('/api/action',{type:'backup_restore',id});const layout=result.layout;profiles=layout.profiles;manualId=layout.manualId;settings={...defaults,...layout.settings};autoHold=foregroundName;storeProfiles();save('deck-settings',settings);customIconCache.clear();iconRetry.clear();theme();applyWake();activateProfile(manualId);closeModal();poll();toast('Backup restored')}catch(e){toast(e.message)}finally{b.disabled=false}};
+}
+function nodeButton(item,index,kind){let b=document.createElement('button');b.className='tile '+(kind==='custom'?'custom-tile':'');let editing=kind==='custom'?editCustom:editApps;if(item.wide)b.classList.add('wide');if(editing){b.classList.add('editing');b.draggable=true;b.ondragstart=e=>{e.dataTransfer.setData('text/plain',kind+':'+index);b.classList.add('dragging')};b.ondragend=()=>b.classList.remove('dragging');b.ondragover=e=>{e.preventDefault();b.classList.add('drop-target')};b.ondragleave=()=>b.classList.remove('drop-target');b.ondrop=e=>{e.preventDefault();let [source,from]=e.dataTransfer.getData('text/plain').split(':');let list=kind==='custom'?custom:apps;if(source!==kind||!Number.isInteger(+from)||+from<0||+from>=list.length||+from===index)return;list.splice(index,0,list.splice(+from,1)[0]);persist(kind);render()}}let i=document.createElement('div');i.className='tile-art';paintTileIcon(i,item);i.style.color=item.color||'var(--accent)';b.append(i);let span=document.createElement('span');span.textContent=item.name;b.append(span);if(editing){let mark=document.createElement('span');mark.className='edit-mark';mark.textContent='✎';b.append(mark)}let held=false,timer,startX,startY;b.addEventListener('pointerdown',e=>{held=false;startX=e.clientX;startY=e.clientY;timer=setTimeout(()=>{held=true;openTile(kind,index)},500)});b.addEventListener('pointermove',e=>{if(Math.abs(e.clientX-startX)>12||Math.abs(e.clientY-startY)>12)clearTimeout(timer)});['pointerup','pointercancel','pointerleave'].forEach(e=>b.addEventListener(e,()=>clearTimeout(timer)));b.onclick=()=>{if(held)return;if(editing)openTile(kind,index);else runTile(item)};return b}
+function persist(kind){storeProfiles();save(kind==='custom'?'deck-custom-v1':'deck-apps-v1',kind==='custom'?custom:apps)}
+function appPages(items,maxRows){
+  const pages=[[]];let used=0,rows=0;
+  for(const item of items){
+    const span=item.wide?2:1;
+    if(used+span>2){rows++;used=0}
+    if(rows>=maxRows){pages.push([]);rows=0;used=0}
+    pages[pages.length-1].push(item);used+=span;
+    if(used===2){rows++;used=0}
+  }
+  return pages;
+}
+function renderAppPage(force=false){
+  const a=$('#apps'),nav=$('#appNav');
+  const items=apps.map((item,index)=>({item,index,wide:!!item.wide}));
+  if(editApps)items.push({add:true,wide:false});
+  const maxRows=Math.max(1,Math.floor((a.clientHeight+8)/51));
+  const pages=appPages(items,maxRows);
+  appPage=Math.max(0,Math.min(appPage,pages.length-1));
+  const key=[maxRows,appPage,editApps,items.length].join(':');
+  if(!force&&key===appLayoutKey)return;
+  appLayoutKey=key;a.replaceChildren();
+  for(const entry of pages[appPage]){
+    if(entry.add){let b=document.createElement('button');b.className='tile';b.innerHTML=icon('plus')+'<span>Add app</span>';b.onclick=()=>openTile('app',-1);a.append(b)}
+    else a.append(nodeButton(entry.item,entry.index,'app'));
+  }
+  if(!items.length){let hint=document.createElement('div');hint.className='notice';hint.textContent='Tap Edit to add apps.';a.append(hint)}
+  a.style.setProperty('--app-rows',Math.max(1,gridRows(pages[appPage],2)));
+  nav.classList.toggle('hidden',pages.length<=1);$('#appPage').textContent=(appPage+1)+'/'+pages.length;
+  $('#appPrev').disabled=appPage===0;$('#appNext').disabled=appPage===pages.length-1;
+  refreshTileIcons();
+}
+function render(){let c=$('#customGrid');c.replaceChildren();custom.forEach((it,i)=>c.append(nodeButton(it,i,'custom')));let add=document.createElement('button');add.className='tile custom-tile';add.innerHTML=icon('plus')+'<span>Add action</span>';add.onclick=()=>openTile('custom',-1);c.append(add);$('#editApps').textContent=editApps?'Done':'Edit';$('#editCustom span').textContent=editCustom?'Done':'Edit deck';$('#profileButton').textContent=activeProfile.name;renderDashboard();renderAppPage(true);refreshTileIcons()}
+$('#appPrev').onclick=()=>{appPage--;renderAppPage(true)};$('#appNext').onclick=()=>{appPage++;renderAppPage(true)};
+$('#editApps').onclick=()=>{editApps=!editApps;render()};$('#editCustom').onclick=()=>{editCustom=!editCustom;render()};render();
+if(typeof ResizeObserver!=='undefined'){const fitObserver=new ResizeObserver(()=>{fitWidgets();renderAppPage()});fitObserver.observe($('#widgetPanel'));fitObserver.observe($('#apps'))}else window.addEventListener('resize',()=>{fitWidgets();renderAppPage()});
+function modal(title,html,editor=false){activePicker?.close();$('#modalTitle').textContent=title;$('#modalBody').innerHTML=html;$('.modal').classList.toggle('editor-modal',editor);$('#overlay').classList.add('open');$('.modal').scrollTop=0}
+function closeModal(){activePicker?.close();$('#overlay').classList.remove('open')}
+$('#close').onclick=closeModal;$('#overlay').onclick=e=>{if(e.target===$('#overlay'))closeModal()};
+function openTile(kind,index){
+  const list=kind==='custom'?custom:apps,it=list[index],editing=!!it;
+  modal(editing?'Edit '+(kind==='custom'?'action':'app'):'Add action',
+    '<div class="editor-grid"><div class="editor-col"><label for="tileName">Name</label><input id="tileName" type="text" maxlength="35" placeholder="Action name"><label>Icon source</label><div id="tileIconMode"></div><label>Fallback / built-in icon</label><div id="tileIcon"></div><div id="customIconField" class="hidden"><label>Custom PNG</label><div id="customIconPicker"></div><div class="deck-form-row"><button class="secondary" id="uploadIcon">Upload image</button><button class="secondary" id="iconFolder">PC icon folder</button><button class="secondary" id="refreshIcons">Refresh</button></div><input type="file" id="iconFile" accept="image/png,image/jpeg,image/webp" hidden><p class="notice">Copy PNGs to the PC icon folder if the phone does not support file picking.</p></div>'+
+    '<label>Button width</label><div id="tileWide"></div></div>'+
+    '<div class="editor-col"><label>Action type</label><div id="tileType"></div><div id="appField"><label for="appSearch">PC app</label><input id="appSearch" type="text" placeholder="Search installed apps…" autocomplete="off"><div class="editor-app-row"><div id="tileApp"></div><button class="secondary" id="refreshApps">Refresh</button></div><p class="notice" id="appCount"></p></div>'+
+    '<div id="keyField"><label for="tileKeys">Keyboard shortcut</label><input id="tileKeys" type="text" maxlength="80" placeholder="CTRL+SHIFT+S" autocomplete="off" spellcheck="false"><p class="notice">Sent to the active Windows session.</p></div>'+
+    '<div id="macroField" class="hidden"><div id="macroSteps"></div><button id="addMacroStep" class="secondary">+ Add step</button><p class="notice">Up to 8 steps. Runs in order on the PC; stops on first failure. Use delays after launching apps.</p></div><div id="customAppLocation" class="custom-app-location"><label>App not listed?</label><div class="deck-form-row"><button class="secondary" id="browseCustomApp">Add custom location</button><button class="secondary hidden" id="cancelCustomApp">Cancel</button></div><p class="notice" id="customAppStatus" role="status">Browse to the executable on your PC or paste its full path in the Windows file picker.</p></div></div></div>'+
+    '<div class="editor-footer"><div class="modal-buttons">'+(editing?'<button class="secondary" id="moveLeft">Move earlier</button><button class="secondary" id="moveRight">Move later</button>':'')+'</div><div class="modal-buttons">'+
+    (editing?'<button class="secondary" id="removeTile">Remove</button>':'')+'<button class="primary" id="saveTile">Save</button></div></div>',true);
+  $('#tileName').value=it?.name||'';$('#tileKeys').value=it?.keys||'';
+  const iconMode=createPicker('tileIconMode',[{value:'auto',label:'Automatic PC icon'},{value:'builtin',label:'Built-in icon'},{value:'custom',label:'Custom image'}],{value:it?.iconMode||(it?.type==='app'?'auto':'builtin'),label:'Icon source',onChange:refreshIconMode});
+  const iconPicker=createPicker('tileIcon',icons.map(x=>({value:x,label:x==='code'?'Code':x[0].toUpperCase()+x.slice(1),icon:x})),{value:icons.includes(it?.icon)?it.icon:'keyboard',label:'Choose icon',mode:'icons'});
+  const widthPicker=createPicker('tileWide',[{value:'0',label:'Standard'},{value:'1',label:'Wide'}],{value:it?.wide?'1':'0',label:'Button width',mode:'segments'});
+  const typePicker=createPicker('tileType',[{value:'app',label:'Launch PC app',icon:'home'},{value:'hotkey',label:'Keyboard shortcut',icon:'keyboard'},{value:'macro',label:'Multi-action',icon:'sliders'}],{value:['app','hotkey','macro'].includes(it?.type)?it.type:(kind==='app'?'app':'hotkey'),label:'Action type',mode:'segments',onChange:type});
+  let opts=latest?.apps||['blender','vscode','steam','browser','terminal','files'].map(id=>({id,name:id}));
+  function includePrevious(rows){return it?.id&&!rows.some(o=>o.id===it.id)?[...rows,{id:it.id,name:it.name||it.id,source:'Previously configured'}]:rows}
+  opts=includePrevious(opts);
+  const appOptions=()=>opts.map(a=>({value:a.id,label:a.name,detail:['Start menu','Custom location','Previously configured'].includes(a.source)?a.source:''}));
+  function selectApp(value){
+    const selected=opts.find(o=>o.id===value);
+    if(selected){$('#tileName').value=selected.name.slice(0,35);if(it?.id!==selected.id){iconPicker.setValue('home');if(iconMode.value!=='custom'){iconMode.setValue('auto');refreshIconMode()}}}
+  }
+  const appPicker=createPicker('tileApp',appOptions(),{value:it?.id||'',label:'Choose a PC app',onChange:selectApp});
+  let customIconId=it?.customIcon||'',customRows=[],customLoaded=false;
+  const customPicker=createPicker('customIconPicker',customIconId?[{value:customIconId,label:'Saved custom icon'}]:[],{value:customIconId,label:'Choose custom image',onChange:value=>{customIconId=value}});
+  async function loadCustomIcons(){
+    const host=$('#customIconPicker');if(!host)return;
+    try{const r=await api('/api/action',{type:'custom_icons'});if(!host.isConnected)return;customRows=(r.icons||[]).map(x=>({value:x.id,label:x.name}));if(customIconId&&!customRows.some(x=>x.value===customIconId))customRows.push({value:customIconId,label:'Saved custom icon'});customPicker.setOptions(customRows);customPicker.setValue(customIconId);customLoaded=true}catch(e){toast(e.message)}
+  }
+  function refreshIconMode(){const on=iconMode.value==='custom';$('#customIconField').classList.toggle('hidden',!on);if(on&&!customLoaded)loadCustomIcons()}
+  $('#refreshIcons').onclick=loadCustomIcons;$('#iconFolder').onclick=()=>action({type:'open_local_folder',name:'icons'},'PC icon folder opened');
+  $('#uploadIcon').onclick=()=>$('#iconFile').click();
+  $('#iconFile').onchange=async()=>{
+    const field=$('#iconFile'),file=field.files?.[0];if(!file)return;
+    if(file.size>10*1024*1024){toast('Choose an image smaller than 10 MB');return}
+    try{
+      const image=await createImageBitmap(file);const canvas=document.createElement('canvas');canvas.width=128;canvas.height=128;const g=canvas.getContext('2d'),ratio=Math.min(128/image.width,128/image.height),w=image.width*ratio,h=image.height*ratio;g.drawImage(image,(128-w)/2,(128-h)/2,w,h);image.close();
+      const png=canvas.toDataURL('image/png').split(',')[1],r=await api('/api/action',{type:'custom_icon_upload',png});
+      if(!field.isConnected)return;customIconId=r.id;customIconCache.set(r.id,png);await loadCustomIcons();toast('Icon saved');
+    }catch(e){toast(e.message||'Could not import image')}finally{field.value=''}
+  };
+  refreshIconMode();
+  let steps=Array.isArray(it?.steps)?clone(it.steps):[{type:'hotkey',keys:''}];
+  function drawSteps(){
+    const root=$('#macroSteps');root.replaceChildren();
+    for(const [i,step] of steps.entries()){
+      const row=document.createElement('div');row.className='macro-step';row.innerHTML='<div class="step-tools"><span>Step '+(i+1)+'</span><button class="secondary" id="stepUp'+i+'" '+(i===0?'disabled':'')+'>↑</button><button class="secondary" id="stepDown'+i+'" '+(i===steps.length-1?'disabled':'')+'>↓</button><button class="secondary" id="stepRemove'+i+'">Remove</button></div><div id="stepType'+i+'"></div><div id="stepValue'+i+'"></div>';root.append(row);
+      createPicker('stepType'+i,[{value:'app',label:'Launch PC app'},{value:'hotkey',label:'Keyboard shortcut'},{value:'audio',label:'Set volume'},{value:'wait',label:'Delay'}],{value:step.type,label:'Step type',onChange:value=>{steps[i]=value==='app'?{type:value,id:''}:value==='audio'?{type:value,id:'master',volume:50}:value==='wait'?{type:value,ms:1000}:{type:value,keys:''};drawSteps()}});
+      const field=$('#stepValue'+i);
+      if(step.type==='app'){let search=document.createElement('input');search.type='text';search.placeholder='Search PC apps…';search.setAttribute('aria-label','Search PC apps');let p=document.createElement('div');p.id='macroApp'+i;field.append(search,p);let choices=appOptions();if(step.id&&!choices.some(x=>x.value===step.id))choices.push({value:step.id,label:'Previously configured'});const picker=createPicker(p.id,choices,{value:step.id,label:'Choose PC app',onChange:value=>step.id=value});search.oninput=()=>picker.setFilter(search.value)}
+      else if(step.type==='audio'){
+        let p=document.createElement('div');p.id='macroAudio'+i;field.append(p);let choices=[{value:'master',label:'System volume'},...(latest?.audio||[]).filter(x=>x.id!=='master').map(x=>({value:x.id,label:x.name}))];if(!choices.some(x=>x.value===step.id))choices.push({value:step.id,label:step.id});createPicker(p.id,choices,{value:step.id,label:'Audio session',onChange:value=>step.id=value});
+        let range=document.createElement('input');range.type='range';range.className='range';range.min=0;range.max=100;range.value=step.volume;range.setAttribute('aria-label','Volume');let label=document.createElement('span');label.className='notice';label.textContent=step.volume+'%';range.oninput=()=>{step.volume=+range.value;label.textContent=range.value+'%'};field.append(range,label)
+      }
+      else{let input=document.createElement('input');input.type='text';input.maxLength=step.type==='wait'?4:80;input.placeholder=step.type==='wait'?'Milliseconds (100–3000)':'CTRL+SHIFT+S';input.inputMode=step.type==='wait'?'numeric':'text';input.value=step.type==='wait'?String(step.ms):step.keys||'';input.setAttribute('aria-label',input.placeholder);input.oninput=()=>{if(step.type==='wait')step.ms=Number(input.value);else step.keys=input.value.trim().toUpperCase()};field.append(input)}
+      $('#stepUp'+i).onclick=()=>{[steps[i-1],steps[i]]=[steps[i],steps[i-1]];drawSteps()};$('#stepDown'+i).onclick=()=>{[steps[i+1],steps[i]]=[steps[i],steps[i+1]];drawSteps()};$('#stepRemove'+i).onclick=()=>{steps.splice(i,1);drawSteps()};
+    }
+    $('#addMacroStep').disabled=steps.length>=8;
+  }
+  $('#addMacroStep').onclick=()=>{if(steps.length<8){steps.push({type:'hotkey',keys:''});drawSteps()}};
+  function updateAppCount(){const query=$('#appSearch').value.trim().toLowerCase(),count=opts.filter(o=>o.name.toLowerCase().includes(query)).length;$('#appCount').textContent=count+' of '+opts.length+' apps on your PC'}
+  $('#appSearch').oninput=()=>{appPicker.setFilter($('#appSearch').value);updateAppCount()};updateAppCount();
+  $('#refreshApps').onclick=async()=>{
+    const button=$('#refreshApps');button.disabled=true;
+    try{const r=await api('/api/action',{type:'refresh_apps'});if(latest)latest.apps=r.apps||[];if(!button.isConnected)return;opts=includePrevious(r.apps||[]);appPicker.setOptions(appOptions());appPicker.setFilter($('#appSearch').value);updateAppCount();if(typePicker.value==='macro')drawSteps();iconRetry.clear();toast('PC app list refreshed')}
+    catch(e){toast(e.message||'App discovery failed')}finally{button.disabled=false}
+  };
+  const browseButton=$('#browseCustomApp'),cancelButton=$('#cancelCustomApp'),pickerStatus=$('#customAppStatus');
+  let customAppJob=null;
+  function editorOpen(){return browseButton.isConnected&&$('#browseCustomApp')===browseButton&&(!$('#overlay')||$('#overlay').classList.contains('open'))}
+  function customAppAdded(app){
+    // The PC returns an opaque registered app ID, never its executable path.
+    if(!app||typeof app.id!=='string'||typeof app.name!=='string')throw Error('PC returned an invalid app.');
+    const merged=new Map((latest?.apps||opts).map(x=>[x.id,x]));merged.set(app.id,app);
+    const rows=[...merged.values()].sort((a,b)=>a.name.localeCompare(b.name));
+    if(latest)latest.apps=rows;
+    opts=includePrevious(rows);appPicker.setOptions(appOptions());$('#appSearch').value='';appPicker.setFilter('');updateAppCount();iconRetry.clear();
+    if(typePicker.value==='app'){appPicker.setValue(app.id);selectApp(app.id)}
+    if(typePicker.value==='macro')drawSteps();
+    pickerStatus.textContent=app.name+' added to PC apps.';
+  }
+  browseButton.onclick=async()=>{
+    if(!connected){toast('PC disconnected — reconnect USB');return}
+    if(browseButton.disabled)return;
+    browseButton.disabled=true;pickerStatus.textContent='Opening the file picker on your PC…';
+    let result=null;
+    try{
+      result=await api('/api/action',{type:'custom_app_begin'});
+      customAppJob=result.job;
+      if(result.status==='pending'&&editorOpen()){
+        cancelButton.classList.remove('hidden');cancelButton.disabled=false;
+        pickerStatus.textContent='Choose an .exe on your PC. You can paste its entire location into the file name field.';
+      }
+      while(result.status==='pending'){
+        if(!editorOpen()){
+          try{await api('/api/action',{type:'custom_app_cancel',job:customAppJob})}catch{}
+          return;
+        }
+        await new Promise(resolve=>setTimeout(resolve,650));
+        result=await api('/api/action',{type:'custom_app_status',job:customAppJob});
+      }
+      if(!editorOpen())return;
+      if(result.status==='added')customAppAdded(result.app);
+      else if(result.status==='cancelled')pickerStatus.textContent='No app was added.';
+      else pickerStatus.textContent=result.error||'Could not add the app. Try again.';
+    }catch(e){if(editorOpen())pickerStatus.textContent=e.message||'Could not open the PC file picker.'}
+    finally{customAppJob=null;browseButton.disabled=false;cancelButton.classList.add('hidden');cancelButton.disabled=false}
+  };
+  cancelButton.onclick=async()=>{
+    if(!customAppJob)return;
+    cancelButton.disabled=true;
+    try{await api('/api/action',{type:'custom_app_cancel',job:customAppJob})}
+    catch(e){if(editorOpen())pickerStatus.textContent=e.message;cancelButton.disabled=false}
+  };
+  function type(){const t=typePicker.value;if(t!=='app')appPicker.close();$('#appField').classList.toggle('hidden',t!=='app');$('#keyField').classList.toggle('hidden',t!=='hotkey');$('#macroField').classList.toggle('hidden',t!=='macro');$('#customAppLocation').classList.toggle('hidden',t==='hotkey');if(t==='macro'){drawSteps();if(iconMode.value==='auto'){iconMode.setValue('builtin');refreshIconMode()}}}
+  type();
+  function finish(){persist(kind);render();closeModal()}
+  $('#saveTile').onclick=()=>{
+    let name=$('#tileName').value.trim(),type=typePicker.value,keys=$('#tileKeys').value.trim().toUpperCase(),id=appPicker.value;
+    if(type==='app'&&(!name||((!it||id!==it.id)&&name===it?.name))){const selected=opts.find(a=>a.id===id);if(selected)name=selected.name.slice(0,35)}
+    const validMacro=steps.length&&steps.length<=8&&steps.every(s=>s.type==='app'?!!s.id:s.type==='hotkey'?!!s.keys:s.type==='audio'?Number.isFinite(s.volume)&&s.volume>=0&&s.volume<=100:s.type==='wait'&&Number.isInteger(s.ms)&&s.ms>=100&&s.ms<=3000)&&steps.reduce((n,s)=>n+(s.type==='wait'?s.ms:0),0)<=8000;
+    if(!name||type==='hotkey'&&!keys||type==='app'&&!id||type==='macro'&&!validMacro||iconMode.value==='custom'&&!customIconId){toast('Complete the action, name and icon selection');return}
+    if(index<0&&list.length>=48){toast('This page supports up to 48 actions');return}
+    const item={...it,name,icon:iconPicker.value,type,id,keys,wide:widthPicker.value==='1',iconMode:iconMode.value,customIcon:customIconId};
+    if(type==='macro')item.steps=clone(steps);else delete item.steps;
+    if(index<0)list.push(item);else list[index]=item;finish();toast('Saved');
+  };
+  if(editing){$('#moveLeft').disabled=index===0;$('#moveRight').disabled=index===list.length-1;$('#moveLeft').onclick=()=>{[list[index-1],list[index]]=[list[index],list[index-1]];finish()};$('#moveRight').onclick=()=>{[list[index+1],list[index]]=[list[index],list[index+1]];finish()}}
+  if($('#removeTile'))$('#removeTile').onclick=()=>{list.splice(index,1);finish()}
+}
+async function applyWake(){try{if(window.DeckApp){window.DeckApp.keepAwake(settings.awake);return}if(!navigator.wakeLock)return;if(settings.awake&&!wakeLock){wakeLock=await navigator.wakeLock.request('screen');wakeLock.addEventListener('release',()=>wakeLock=null)}else if(!settings.awake&&wakeLock){await wakeLock.release();wakeLock=null}}catch{}}
+document.addEventListener('click',applyWake,{once:true});document.addEventListener('visibilitychange',()=>{if(!document.hidden)applyWake()});applyWake();
+function showSettings(){let entries=[['haptic','Haptic feedback','Vibrate on supported phones'],['awake','Keep screen awake','Keep the display on while connected'],['reconnect','Auto reconnect','Retry this local USB connection automatically'],['autoOpen','Open on USB connection','Automatically launch on the paired phone'],['realIcons','Real PC app icons','Use installed Windows icons when available']];modal('Deck settings',entries.map(([k,n,d])=>'<div class="setting"><div><b>'+n+'</b><p>'+d+'</p></div><button class="switch '+(settings[k]?'on':'')+'" role="switch" aria-checked="'+settings[k]+'" aria-label="'+n+'" data-setting="'+k+'"></button></div>').join('')+'<div class="setting"><b>Accent colour</b><div class="palette">'+colors.map(c=>'<button class="swatch '+(settings.accent===c?'selected':'')+'" style="background:'+c+'" data-color="'+c+'" aria-label="Choose accent '+c+'"></button>').join('')+'</div></div><div class="setting"><b>Wallpaper</b><div id="wallpaper"></div></div><div class="setting"><div><b>Ambient display</b><p>Show clock and media after inactivity.</p></div><div id="ambientMode"></div></div><div class="deck-form-row"><button id="ambientNow" class="secondary">Ambient now</button><button id="openProfiles" class="secondary">Profiles</button><button id="openBackupsSettings" class="secondary">Backup & restore</button></div><p class="notice">Temperature sensors and media metadata depend on hardware and supported Windows applications.</p>');createPicker('wallpaper',[{value:'plain',label:'Plain'},{value:'blue',label:'Midnight blue'},{value:'purple',label:'Violet'},{value:'green',label:'Deep green'}],{value:settings.wallpaper,label:'Wallpaper',onChange:value=>{settings.wallpaper=value;save('deck-settings',settings);theme()}});createPicker('ambientMode',[{value:0,label:'Off'},{value:30,label:'30 sec'},{value:60,label:'1 min'},{value:120,label:'2 min'},{value:300,label:'5 min'}],{value:settings.ambient,label:'Idle display',onChange:value=>{settings.ambient=value;save('deck-settings',settings);lastActivity=Date.now()}});$('#ambientNow').onclick=()=>{closeModal();showAmbient()};$('#openProfiles').onclick=showProfiles;$('#openBackupsSettings').onclick=showBackups;$$('[data-setting]').forEach(b=>b.onclick=async()=>{let key=b.dataset.setting,value=!settings[key];if(key==='autoOpen'&&!await action({type:'preference',name:'auto_open',value},null,true))return;settings[key]=value;if(key==='realIcons')render();b.classList.toggle('on',value);b.setAttribute('aria-checked',value);save('deck-settings',settings);if(key==='reconnect'&&value){stopped=false;poll()}applyWake();haptic()});$$('[data-color]').forEach(b=>b.onclick=()=>{settings.accent=b.dataset.color;save('deck-settings',settings);theme();$$('[data-color]').forEach(x=>x.classList.toggle('selected',x===b))})}
+function showMediaSettings(){
+  modal('Media control','<div class="setting"><div><b>Input method</b><p>Choose a command route if your player does not respond.</p></div><div id="mediaMode"></div></div><p class="notice" id="mediaBackend"></p><p class="notice">Auto sends an explicit Play or Pause and checks the active media session. If its state stays unchanged, it may send a discrete Windows app command to the media window without focusing it. Other modes send only one command; their playback result is not guaranteed. No browser extension is required.</p>');
+  $('#mediaBackend').textContent='Status backend: '+(latest?.media?.backend||'Not connected')+(latest?.media?.error?' · '+latest.media.error:'');
+  const picker=createPicker('mediaMode',[{value:'auto',label:'Automatic (Windows session)'},{value:'scan',label:'Media scan keys'},{value:'legacy',label:'Legacy media keys'},{value:'app_command',label:'Windows app command'}],{value:latest?.media_input||'auto',label:'Input method',onChange:async value=>{if(await action({type:'preference',name:'media_input',value},'Media control method saved')){if(latest)latest.media_input=value;poll()}else picker.setValue(latest?.media_input||'auto')}});
+}
+$('#mediaSettings').onclick=showMediaSettings;
+$('#profileButton').onclick=showProfiles;$('#layoutButton').onclick=showLayout;
+$('#macroStatus').onclick=()=>action({type:'macro_cancel'},'Cancellation requested');
+$('#ambientView').onclick=hideAmbient;
+for(const event of ['pointerdown','keydown','touchmove'])document.addEventListener(event,()=>{lastActivity=Date.now()},{passive:true});
+setInterval(()=>{if(!$('#ambientView').hidden){updateAmbient();return}if(settings.ambient&&connected&&!document.hidden&&!$('#overlay').classList.contains('open')&&!editApps&&!editCustom&&latest?.macro?.status!=='running'&&Date.now()-lastActivity>=settings.ambient*1000)showAmbient()},1000);
+$('#settings').onclick=showSettings;$('#connection').onclick=()=>{modal('USB connection','<div class="setting"><div><b>'+ (connected?'Connected':'Disconnected')+'</b><p>Fixed local address: 127.0.0.1:8767</p></div>'+icon('usb')+'</div><p class="notice">Connect your paired phone by USB. Run the PC companion, authorize USB debugging, and use Open Phone if the deck does not launch automatically.</p><div class="modal-buttons"><button class="secondary" id="forget">Forget local pairing</button><button class="primary" id="retry">Reconnect</button></div>');$('#retry').onclick=()=>{stopped=false;poll();closeModal()};$('#forget').onclick=()=>{modal('Forget pairing?','<p class="notice">Your local pairing will be cleared. To reconnect, run OpenPhone on your PC.</p><div class="modal-buttons"><button class="secondary" id="cancelForget">Cancel</button><button class="primary" id="confirmForget">Forget</button></div>');$('#cancelForget').onclick=closeModal;$('#confirmForget').onclick=()=>{save('deck-token','');token='';setConnected(false);closeModal()}}};$('#fullscreen').onclick=async()=>{try{if(window.DeckApp){window.DeckApp.toggleFullscreen();return}if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();if(screen.orientation?.lock)try{await screen.orientation.lock('landscape')}catch{}}catch{toast('Fullscreen unavailable in this browser')}};
+</script></body></html>

@@ -1,0 +1,35 @@
+# Runtime data, secrets and local configuration
+.env
+.env.*
+**/pair.json
+**/config.json
+**/backups/
+**/icons/
+*.backup.json
+*.log
+*.tmp
+
+# Python runtime
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+
+# Android / SDK / binaries
+platform-tools/
+.gradle/
+**/build/
+local.properties
+*.apk
+*.aab
+*.jks
+*.keystore
+.idea/
+.vscode/
+
+# Local archives and desktop metadata
+*.zip
+.DS_Store
+Thumbs.db
