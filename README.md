@@ -205,6 +205,8 @@ Open the PC folder to keep a copy. Restore from a listed backup to replace the c
 
 ## Optional Android app
 
+Download the optional debug APK from the [v1.2.0-beta release](https://github.com/NjnYstreem/Dekvoro/releases/tag/v1.2.0-beta), or build it yourself as described below. The Windows companion is still required. An APK is not required for browser mode.
+
 The web deck works without an APK. The Android wrapper in [`android/`](android/) adds immersive fullscreen, native haptics, a keep-awake flag, landscape orientation and a disconnected/retry screen.
 
 To build it yourself:
@@ -215,7 +217,7 @@ To build it yourself:
 4. Run `InstallAndroid.bat` or install the generated APK using Android Studio.
 5. Start the Windows companion and run `OpenPhone.bat`.
 
-The companion detects the installed wrapper and opens it instead of the browser. After the source is published on GitHub, the optional **Android debug build** workflow can be run manually from Actions to build a development APK. A CI debug APK is not a signed production release and may not share the signing key of your existing installation. The provided source does not include a precompiled APK, Gradle wrapper or Windows runtime. Rebuild the APK to receive the Dekvoro launcher icon and name. The Android application ID and signing-key requirements remain unchanged for upgrade compatibility. The browser version requires no APK.
+The companion detects the installed wrapper and opens it instead of the browser. The optional **Android debug build** workflow can also be run manually from Actions. The APK attached to the release is CI-built and debug-signed, not a production-signed release; it may not share the signing key of your existing installation. The Android application ID is preserved. In-place upgrades require the original signing key. Back up your profiles before changes that might erase app data. The source ZIP does not include a precompiled APK, Gradle wrapper or Windows runtime.
 
 ## How it works
 
@@ -300,7 +302,7 @@ python -m unittest discover -s tests -v
 node tests/test_web_ui.cjs
 ```
 
-The v1.2.0 beta release passed 64 Python tests and simulated-DOM JavaScript checks covering API authentication, action validation, macros, backups, icons, profile switching, Discord button identification, cached voice-state reads, status icon ordering, overview packing, launcher pagination, custom executable registration, cancellation, allowlisted launching and media handlers. Windows UI Automation calls, the native Windows file picker and the Android APK build require verification on the actual devices or appropriate CI.
+The v1.2.0 beta release passed 64 Python tests and simulated-DOM JavaScript checks covering API authentication, action validation, macros, backups, icons, profile switching, Discord button identification, cached voice-state reads, status icon ordering, overview packing, launcher pagination, custom executable registration, cancellation, allowlisted launching and media handlers. The beta release workflow also builds the Android wrapper and verifies its signature and manifest before publishing its APK. Device-level Windows UI Automation, native Windows file picker and Android rendering remain unverified without physical testing.
 
 **Beta status:** Windows hardware and driver capabilities, Discord accessibility and native Android rendering require physical device testing. A passing automated test suite is not a guarantee that every third-party app or sensor is supported.
 
@@ -308,7 +310,7 @@ The v1.2.0 beta release passed 64 Python tests and simulated-DOM JavaScript chec
 
 Issues, feedback and feature suggestions are welcome. Before publishing changes, review the staged files and avoid committing private configuration, pairing tokens, Android signing keys, generated builds or personal backups. The included `.gitignore` covers the common local files; review any additional files before pushing.
 
-A license has not yet been selected. Public availability by itself does not grant reuse rights.
+Dekvoro is distributed under the [MIT License](LICENSE).
 
 See [CHANGELOG.md](CHANGELOG.md) for release history.
 
